@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: POST /api/verify
+// Logika verifikasi kode akses (dipanggil dari src/index.js)
 const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // tanpa I, L, O, 0, 1
 const enc = new TextEncoder();
 const json = (obj, status) => new Response(JSON.stringify(obj), {
@@ -10,7 +10,7 @@ async function sign(body, secret) {
   const h = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(body)));
   let o = ''; for (let i = 0; i < 4; i++) o += A[h[i] % A.length]; return o;
 }
-export async function onRequest({ request, env }) {
+export async function handleVerify(request, env) {
   if (request.method !== 'POST') return json({ ok: false }, 405);
   const secret = env.CODE_SECRET;
   if (!secret) return json({ ok: false, error: 'config' }, 500);
