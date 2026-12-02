@@ -151,13 +151,13 @@ h1,h2,h3{text-wrap:balance}
 .gate .opts{display:flex;gap:10px;justify-content:center}
 .gate .opts button{width:72px;height:72px;border-radius:20px;background:#fff;border:2px solid var(--line);box-shadow:var(--sh);font-family:var(--disp);font-weight:800;font-size:28px}
 .field{width:100%;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:800;font-size:18px;background:#fff}
-.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-.avs button{aspect-ratio:1;border-radius:20px;border:3px solid transparent;padding:12%;display:flex;align-items:center;justify-content:center}
+.avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.avs button{width:100%;min-width:0;aspect-ratio:1;border-radius:20px;border:3px solid transparent;padding:12%;display:flex;align-items:center;justify-content:center}
 .avs button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px #fff inset}
 .avs button svg{width:100%;height:100%}
 /* mascot, sheet, onboarding */
 .onb{max-width:460px;margin:0 auto;text-align:center;padding-top:8px}
-.onb .mc{width:150px;height:150px;margin:0 auto}
+.onb .mc{width:clamp(84px,17vh,150px);height:clamp(84px,17vh,150px);margin:0 auto}
 .onb h1{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1;color:var(--sky);margin:6px 0 4px}
 .onb p{color:var(--mute);font-weight:700;margin-bottom:16px}
 .onb label{display:block;text-align:left;font-weight:800;font-size:14px;margin:12px 0 6px;color:var(--mute)}
@@ -421,6 +421,19 @@ body{background-image:radial-gradient(circle at 8% 4%,#FFEFA8 0,transparent 20%)
 .win.lup{background:#E8F2FF}.win .lvb{font-family:var(--disp);font-weight:800;font-size:24px;background:#3B9BFF;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .board:focus-within{outline:none}
 .tray .piece:active{cursor:grabbing}
+
+/* ===== fix: sheet tambah anak ===== */
+.sheet .onb{padding-top:0}
+.sheet .onb h1{font-size:28px}
+.sheet .onb p{margin-bottom:4px;font-size:14px}
+.sheet .onb .field{margin-bottom:0}
+.sheet .onb .btn1{margin-top:4px}
+
+.prwrap{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
+.prwrap .prow{margin-bottom:0;flex:1;min-width:0}
+.pdel{flex:none;width:54px;border-radius:18px;border:2px solid var(--line);background:#fff;color:#C23B3B;display:flex;align-items:center;justify-content:center}
+.pdel svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pdel:active{background:#FFF0F0}
 </style>
 </head>
 <body data-book="idn">
@@ -443,6 +456,7 @@ const starSVG=on=>`<svg viewBox="0 0 100 100"><polygon points="${D.STAR}" fill="
 const PAL=['#FF6B6B','#FF9F43','#F5B700','#1DB88E','#3B9BFF','#8E7CF3','#F06292'];
 const PALD=['#C0392B','#B9650F','#8A6A00','#0B7A5C','#1763B8','#5442B5','#B0245C'];
 const UI={
+ trash:'<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6"/><path d="M14 11v6"/>',
  home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
  grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/>',
@@ -485,11 +499,20 @@ const today=()=>dkey(new Date());
 const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
 
 /* ================= sound ================= */
-let actx;
-function tone(fs,d=.12){if(!DB.set.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const t=actx.currentTime+i*d,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.1);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.12)})}catch(e){}}
+let actx,ka;
+function mkSilent(){const n=8000,b=new Uint8Array(44+n),dv=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};w(0,'RIFF');dv.setUint32(4,36+n,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,8000,true);dv.setUint32(28,8000,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);w(36,'data');dv.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function unlockAudio(){
+  if(actx&&actx.state==='running'&&ka&&!ka.paused)return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();const s=actx.createBufferSource();s.buffer=actx.createBuffer(1,1,22050);s.connect(actx.destination);s.start(0)}catch(e){}
+  try{if(!ka){ka=new Audio(mkSilent());ka.loop=true;ka.setAttribute('playsinline','')}if(ka.paused)ka.play().catch(()=>{})}catch(e){}
+}
+['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ka)ka.pause()});
+function tone(fs,d=.12){if(!DB.set.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();fs.forEach((f,i)=>{const t=actx.currentTime+i*d,o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.1);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.12)})}catch(e){}}
 const buzz=p=>{try{if(DB.set.sound&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const sOk=()=>{tone([660,880]);buzz(14)},sBad=()=>{tone([240],.16);buzz([30,40,30])},sWin=()=>{tone([523,659,784,1047],.13);buzz([20,60,20,60,50])};
-function say(t){if(!DB.set.speech||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.rate=.85;const v=(speechSynthesis.getVoices()||[]).find(v=>/^id[-_]/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){}},60);return true}catch(e){return false}}
+function say(t){if(!DB.set.speech||!t)return;speak(t)}
 function toast(t){$$('.toast').forEach(x=>x.remove());const e=el(`<div class="toast" role="status">${t}</div>`);document.body.appendChild(e);setTimeout(()=>e.remove(),2000)}
 
 /* ================= builders ================= */
@@ -880,9 +903,16 @@ function onboarding(first=true,done){
   $('#go',box).onclick=()=>{const n=($('#nm',box).value||'').trim()||'Teman';const p=newProfile(n,av);DB.profiles.push(p);DB.cur=p.id;save();if(!first)box.remove();document.body.classList.remove('inact');done?done():route()};
 }
 function profileSheet(){
-  const b=el(`<div class="sheetbg"><div class="sheet"><h3>Siapa yang bermain?</h3>${DB.profiles.map(p=>`<button class="prow" data-id="${p.id}" aria-current="${p.id===me().id}">${avatar(p,'av')}<div><b>${p.name}</b><small>${tot(p)} bintang</small></div></button>`).join('')}${DB.profiles.length<5?`<button class="btn2" id="add" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px">${ui('plus')}Tambah anak</button>`:''}</div></div>`);
+  const b=el(`<div class="sheetbg"><div class="sheet"><h3>Siapa yang bermain?</h3>${DB.profiles.map(p=>`<div class="prwrap"><button class="prow" data-id="${p.id}" aria-current="${p.id===me().id}">${avatar(p,'av')}<div><b>${p.name}</b><small>${tot(p)} bintang</small></div></button><button class="pdel" data-d="${p.id}" aria-label="Hapus profil ${p.name}">${ui('trash')}</button></div>`).join('')}${DB.profiles.length<5?`<button class="btn2" id="add" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px">${ui('plus')}Tambah anak</button>`:''}</div></div>`);
   document.body.appendChild(b);b.onclick=e=>{if(e.target===b)b.remove()};
   $$('.prow',b).forEach(x=>x.onclick=()=>{DB.cur=x.dataset.id;save();b.remove();route()});
+  $$('.pdel',b).forEach(x=>x.onclick=()=>{const p=DB.profiles.find(q=>q.id===x.dataset.d);if(!p)return;
+    const last=DB.profiles.length===1;
+    confirmBox(`Hapus profil ${p.name}? Bintang dan stiker ${p.name} ikut terhapus.${last?' Ini profil terakhir, jadi kamu akan diminta membuat profil baru.':''}`,'Ya, hapus',()=>{
+      DB.profiles=DB.profiles.filter(q=>q.id!==p.id);
+      if(!DB.profiles.length){DB.cur=null;save();b.remove();location.hash='home';route();return}
+      if(DB.cur===p.id)DB.cur=DB.profiles[0].id;
+      save();b.remove();chrome();route();profileSheet()})});
   const add=$('#add',b);if(add)add.onclick=()=>{b.remove();onboarding(false,route)};
 }
 function nextFor(p){
@@ -964,7 +994,7 @@ function ortu(){
   <section class="card">${weak.length?`<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">${weak.slice(0,6).map(a=>`<button class="acard" data-k="${a.key}">${prevBox(a)}<div class="atitle">${a.title}</div></button>`).join('')}</div>`:`<p style="color:var(--mute);font-weight:700">Belum ada. Kegiatan dengan 1 bintang akan muncul di sini supaya mudah diulang.</p>`}</section>
   <div class="sec"><h2>Pengaturan</h2></div>
   <section class="card">
-   <div class="row2"><div><b>Efek suara</b><small>Bunyi saat benar, salah, dan selesai</small></div><button class="sw" role="switch" data-s="sound" aria-checked="${DB.set.sound}" aria-label="Efek suara"></button></div>
+   <div class="row2"><div><b>Efek suara</b><small>Bunyi saat benar, salah, dan selesai. Jika tidak terdengar, naikkan volume dan matikan mode senyap</small></div><button class="sw" role="switch" data-s="sound" aria-checked="${DB.set.sound}" aria-label="Efek suara"></button></div>
    <div class="row2"><div><b>Ucapan kata</b><small>Menyebut nama gambar atau angka. Bergantung pada suara di perangkat</small></div><button class="sw" role="switch" data-s="speech" aria-checked="${DB.set.speech}" aria-label="Ucapan kata"></button></div>
    <div class="row2"><div><b>Tombol petunjuk</b><small>Memakai petunjuk mengurangi bintang</small></div><button class="sw" role="switch" data-s="hints" aria-checked="${DB.set.hints}" aria-label="Tombol petunjuk"></button></div>
    <div class="row2"><div><b>Tingkat kesulitan</b><small>Mudah: sebagian kartu sudah terpasang</small></div><div class="seg"><button data-l="mudah" aria-pressed="${DB.set.level==='mudah'}">Mudah</button><button data-l="normal" aria-pressed="${DB.set.level==='normal'}">Normal</button></div></div>
@@ -996,7 +1026,7 @@ function openAct(a){
   <div class="pbar"><i id="pi"></i></div><div id="room"></div></div>`;
   $('#bk').onclick=()=>history.length>1&&document.referrer===''&&false?0:(location.hash=tab==='home'?'home':'belajar');
   $('#rs').onclick=()=>openAct(a);
-  $('#rd').onclick=()=>{try{const u=new SpeechSynthesisUtterance(a.how.replace(/<[^>]+>/g,''));u.lang='id-ID';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Suara tidak tersedia di perangkat ini')}};
+  $('#rd').onclick=()=>{unlockAudio();if(!speak(a.how.replace(/<[^>]+>/g,'')))toast('Suara tidak tersedia di perangkat ini')};
   const api={key:a.key,finish:m=>finish(a,m),progress:(x,t)=>{const i=$('#pi');if(i)i.style.width=Math.round(t?x/t*100:0)+'%';if(x>0){const b=$('#bb');if(b&&!b.dataset.m){b.dataset.m=1;b.classList.add('min')}}}};
   $('#bp').onclick=()=>$('#bb').classList.toggle('min');
   const room=$('#room');
