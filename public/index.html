@@ -104,11 +104,12 @@ h1,h2,h3{text-wrap:balance}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .acard{background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh);transition:transform .12s;position:relative}
 .acard:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.aprev{height:74px;border-radius:14px;background:var(--cl);display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;padding:8px}
-.aprev>*{height:100%;width:auto;aspect-ratio:1;flex:none}
+.aprev{height:74px;border-radius:14px;background:var(--cl);display:flex;align-items:center;justify-content:center;gap:6px;overflow:hidden;padding:8px 6px}
+.aprev>*{height:100%;width:auto;aspect-ratio:1;flex:0 1 auto;min-width:0;max-width:100%}
 .aprev>.fit{width:auto;height:100%}
 .aprev i{display:block;border-radius:6px}
 .aprev .ar{font-family:var(--ar);font-weight:700;font-size:42px;line-height:1;direction:rtl;display:flex;align-items:center;justify-content:center;aspect-ratio:auto;color:var(--cc)}
+.aprev .t.sm{font-size:26px}.dtask .pv .t.sm{font-size:14px}.stk .t.sm{font-size:16px}
 .aprev .t{font-family:var(--disp);font-weight:800;font-size:44px;line-height:1;display:flex;align-items:center;justify-content:center;aspect-ratio:auto;color:var(--cc)}
 .atitle{font-family:var(--disp);font-weight:800;font-size:16px;line-height:1.05;min-height:34px}
 .stars{display:flex;gap:2px;min-height:18px}
@@ -166,7 +167,7 @@ h1,h2,h3{text-wrap:balance}
 .onb p{color:var(--mute);font-weight:700;margin-bottom:16px}
 .onb label{display:block;text-align:left;font-weight:800;font-size:14px;margin:12px 0 6px;color:var(--mute)}
 .sheetbg{position:fixed;inset:0;z-index:90;background:rgba(42,45,58,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--paper);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:up .25s ease-out}
+.sheet{background:var(--paper);border-radius:28px 28px 0 0;width:100%;max-width:520px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;max-height:88dvh;overflow:auto;animation:up .25s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet h3{font-family:var(--disp);font-weight:800;font-size:24px;margin-bottom:10px}
 .prow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:8px}
@@ -192,122 +193,125 @@ h1,h2,h3{text-wrap:balance}
 .lvl{display:inline-block;background:#FFF1B8;color:#7A5A00;font-weight:800;font-size:11px;border-radius:8px;padding:1px 7px;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
 .mc{display:block}
 /* stage + engine */
-.stage{container-type:inline-size;width:100%;max-width:600px;margin:0 auto;position:relative}
-.board{background:var(--accent-l);border-radius:3cqw;padding:3cqw;background-image:radial-gradient(rgba(0,0,0,.05) .25cqw,transparent .3cqw);background-size:3cqw 3cqw}
+:root{--u:1vw}
+.stage{--u:min(1vw,6px);container-type:inline-size;width:100%;max-width:600px;margin:0 auto;position:relative}
+@supports (width:1cqw){.stage{--u:1cqw}}
+.board{background:var(--accent-l);border-radius:calc(var(--u)*3);padding:calc(var(--u)*3);background-image:radial-gradient(rgba(0,0,0,.05) calc(var(--u)*.25),transparent calc(var(--u)*.3));background-size:calc(var(--u)*3) calc(var(--u)*3)}
 .g{display:grid;justify-items:center;align-items:start}
-.row{display:flex;gap:1.2cqw;justify-content:center;align-items:center;flex-wrap:nowrap}
-.cell{display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:nowrap}
+.cell{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1)}
 .lbl{font-family:var(--disp);font-weight:700;font-size:calc(var(--cell)*.3);line-height:1;color:#444;text-align:center}
-.slot{position:relative;width:calc(var(--cell)*var(--w,1));height:calc(var(--cell)*var(--h,1));border:.45cqw dashed #8D99A6;border-radius:calc(var(--cell)*.2);background:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .12s,background .12s}
+.slot{position:relative;width:calc(var(--cell)*var(--w,1));height:calc(var(--cell)*var(--h,1));border:calc(var(--u)*.45) dashed #8D99A6;border-radius:calc(var(--cell)*.2);background:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .12s,background .12s}
 .slot.hot{background:#FFF3B8;border-color:var(--accent-d);transform:scale(1.06)}
 .slot.full{border-color:transparent;background:#F3FBF5}
-.slot.bin{flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:1cqw;padding:1cqw}
+.slot.bin{flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:calc(var(--u)*1);padding:calc(var(--u)*1)}
 .slot.hs{animation:blink .7s ease-in-out 3;border-color:var(--coral)}
 .piece.hp{animation:blinkp .7s ease-in-out 3}
 @keyframes blink{50%{background:#FFE1DC;transform:scale(1.07)}}
 @keyframes blinkp{50%{transform:scale(1.14) rotate(-3deg)}}
-.fixed{width:calc(var(--cell)*var(--w,1));height:calc(var(--cell)*var(--h,1));border-radius:calc(var(--cell)*.2);background:#fff;border:.35cqw solid #DDD6C6;display:flex;align-items:center;justify-content:center;flex:none}
-.tray{--cell:max(var(--cell0),min(13cqw,64px));margin-top:4cqw;border:.5cqw dashed #BDB190;border-radius:3cqw;padding:4cqw 2cqw 2.2cqw;position:relative;background:#fff}
-.tlabel{position:absolute;top:-1.9cqw;left:5cqw;background:var(--paper);padding:0 1.6cqw;font-weight:800;font-size:max(12px,2.1cqw);color:var(--mute)}
-.pieces{display:flex;flex-wrap:wrap;gap:2cqw;justify-content:center}
-.piece{position:relative;width:calc(var(--cell)*var(--w,1));height:calc(var(--cell)*var(--h,1));border-radius:calc(var(--cell)*.18);background:#fff;border:.4cqw solid #C9C2B0;box-shadow:0 .7cqw 0 #D9D2C0;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;flex:none;overflow:hidden}
-.piece.sel{outline:.7cqw solid var(--accent-d)}
-.piece.drag{z-index:60;cursor:grabbing;box-shadow:0 2.2cqw 4cqw rgba(0,0,0,.28);overflow:visible}
+.fixed{width:calc(var(--cell)*var(--w,1));height:calc(var(--cell)*var(--h,1));border-radius:calc(var(--cell)*.2);background:#fff;border:calc(var(--u)*.35) solid #DDD6C6;display:flex;align-items:center;justify-content:center;flex:none}
+.tray{--cell:max(var(--cell0),min(calc(var(--u)*13),64px));margin-top:calc(var(--u)*4);border:calc(var(--u)*.5) dashed #BDB190;border-radius:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*2.2);position:relative;background:#fff}
+.tlabel{position:absolute;top:calc(var(--u)*-1.9);left:calc(var(--u)*5);background:var(--paper);padding:0 calc(var(--u)*1.6);font-weight:800;font-size:max(12px,calc(var(--u)*2.1));color:var(--mute)}
+.pieces{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);justify-content:center}
+.piece{position:relative;width:calc(var(--cell)*var(--w,1));height:calc(var(--cell)*var(--h,1));border-radius:calc(var(--cell)*.18);background:#fff;border:calc(var(--u)*.4) solid #C9C2B0;box-shadow:0 calc(var(--u)*.7) 0 #D9D2C0;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;flex:none;overflow:hidden}
+.piece.sel{outline:calc(var(--u)*.7) solid var(--accent-d)}
+.piece.drag{z-index:60;cursor:grabbing;box-shadow:0 calc(var(--u)*2.2) calc(var(--u)*4) rgba(0,0,0,.28);overflow:visible}
 .piece.placed{position:absolute;inset:0;width:auto;height:auto;box-shadow:none;border-color:transparent;background:transparent;cursor:default;touch-action:auto;animation:pop .32s}
 .piece.pre{animation:none}
 .slot.bin .piece.placed{position:relative;inset:auto;width:calc(var(--cell)*1);height:calc(var(--cell)*1);background:#fff;border-color:#C9C2B0;box-shadow:none}
 .piece.shake{animation:shake .38s}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.2cqw)}75%{transform:translateX(1.2cqw)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(calc(var(--u)*-1.2))}75%{transform:translateX(calc(var(--u)*1.2))}}
 .fill{display:block;width:100%;height:100%}
 .pad{width:100%;height:100%;padding:12%}
 .pad svg,.fit{width:100%;height:100%;display:block}
 .t{font-family:var(--disp);font-weight:800;font-size:calc(var(--cell)*var(--fs,.7));line-height:1;white-space:nowrap}
 .ar{font-family:var(--ar);font-weight:700;direction:rtl;unicode-bidi:isolate;font-size:calc(var(--cell)*var(--fs,.62));line-height:1.45;white-space:nowrap}
 .ghost{opacity:.3;filter:grayscale(1)}
-.crow{display:flex;align-items:center;gap:2cqw;background:#fff;border-radius:2cqw;padding:1.2cqw 2cqw;width:100%}
-.crow .icons{display:flex;flex-wrap:wrap;gap:.4cqw;align-items:center}
+.crow{display:flex;align-items:center;gap:calc(var(--u)*2);background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);width:100%}
+.crow .icons{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.4);align-items:center}
 .crow .icons span{display:block}
-.pwrap{width:100%;display:flex;flex-direction:column;gap:2.2cqw}
-.prow2{display:flex;gap:1.6cqw;justify-content:center;background:#fff;border-radius:2cqw;padding:2cqw 1cqw}
-.drow{display:flex;align-items:center;gap:2.4cqw;background:#fff;border-radius:2cqw;padding:.9cqw 2cqw;width:100%}
-.drow .dot{width:calc(var(--cell)*.95);height:calc(var(--cell)*.95);border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:calc(var(--cell)*.55);flex:none;padding-top:.5cqw}
-.drow small{margin-left:auto;font-size:max(11px,1.9cqw);color:#999;font-weight:700}
-.colhead{display:flex;flex-direction:column;align-items:center;gap:1cqw;background:#fff;border-radius:2cqw;padding:1.6cqw .8cqw;width:100%}
-.dots{display:flex;gap:.8cqw;height:2.4cqw;align-items:center}
-.dots i{width:2.2cqw;height:2.2cqw;border-radius:50%;display:block}
-.panel{margin-top:3cqw;display:flex;align-items:center;justify-content:center;gap:4cqw;background:#fff;border-radius:3cqw;padding:2cqw}
+.pwrap{width:100%;display:flex;flex-direction:column;gap:calc(var(--u)*2.2)}
+.prow2{display:flex;gap:calc(var(--u)*1.6);justify-content:center;background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*2) calc(var(--u)*1)}
+.drow{display:flex;align-items:center;gap:calc(var(--u)*2.4);background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*.9) calc(var(--u)*2);width:100%}
+.drow .dot{width:calc(var(--cell)*.95);height:calc(var(--cell)*.95);border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:800;font-size:calc(var(--cell)*.55);flex:none;padding-top:calc(var(--u)*.5)}
+.drow small{margin-left:auto;font-size:max(11px,calc(var(--u)*1.9));color:#999;font-weight:700}
+.colhead{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1);background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.6) calc(var(--u)*.8);width:100%}
+.dots{display:flex;gap:calc(var(--u)*.8);height:calc(var(--u)*2.4);align-items:center}
+.dots i{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;display:block}
+.panel{margin-top:calc(var(--u)*3);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*4);background:#fff;border-radius:calc(var(--u)*3);padding:calc(var(--u)*2)}
 .panel .t{--fs:.5}
 /* custom */
-.bigcard{background:#fff;border-radius:3cqw;padding:2.5cqw;display:flex;align-items:center;gap:4cqw;margin-bottom:3cqw}
-.bigcard .ar{font-size:24cqw;line-height:1.2;color:var(--accent-d)}
-.bigcard .nm{font-family:var(--disp);font-weight:800;font-size:5.5cqw;line-height:1}
-.bigcard .info{font-size:max(13px,2.6cqw);color:var(--mute);line-height:1.45;margin-top:1cqw}
-.kcard{width:calc(var(--cell)*1);height:calc(var(--cell)*1.15);background:#fff;border-radius:calc(var(--cell)*.18);border:.4cqw solid #DDD6C6;display:flex;align-items:center;justify-content:center;position:relative}
+.bigcard{background:#fff;border-radius:calc(var(--u)*3);padding:calc(var(--u)*2.5) calc(var(--u)*3);display:flex;align-items:center;gap:calc(var(--u)*4);margin-bottom:calc(var(--u)*3);min-height:calc(var(--u)*32);overflow:hidden}
+.bigcard .ar{font-size:calc(var(--u)*19);line-height:1.7;color:var(--accent-d);flex:none;width:calc(var(--u)*26);text-align:center;display:block}
+.bigcard>div{min-width:0}
+.bigcard .nm{font-family:var(--disp);font-weight:800;font-size:calc(var(--u)*5.5);line-height:1}
+.bigcard .info{font-size:max(13px,calc(var(--u)*2.6));color:var(--mute);line-height:1.45;margin-top:calc(var(--u)*1)}
+.kcard{width:calc(var(--cell)*1);height:calc(var(--cell)*1.15);background:#fff;border-radius:calc(var(--cell)*.18);border:calc(var(--u)*.4) solid #DDD6C6;display:flex;align-items:center;justify-content:center;position:relative}
 .kcard.seen{border-color:var(--accent);background:#F3FBF5}
-.kcard.on{outline:.7cqw solid var(--accent-d)}
-.pal{display:flex;gap:2cqw;justify-content:center;flex-wrap:wrap;margin-bottom:3cqw}
-.pal button{display:flex;align-items:center;gap:1.5cqw;background:#fff;border:.5cqw solid #DDD6C6;border-radius:6cqw;padding:1.2cqw 3cqw 1.2cqw 1.5cqw;font-weight:800;font-size:max(13px,2.6cqw)}
-.pal i{width:5cqw;height:5cqw;border-radius:50%;display:block}
+.kcard.on{outline:calc(var(--u)*.7) solid var(--accent-d)}
+.pal{display:flex;gap:calc(var(--u)*2);justify-content:center;flex-wrap:wrap;margin-bottom:calc(var(--u)*3)}
+.pal button{display:flex;align-items:center;gap:calc(var(--u)*1.5);background:#fff;border:calc(var(--u)*.5) solid #DDD6C6;border-radius:calc(var(--u)*6);padding:calc(var(--u)*1.2) calc(var(--u)*3) calc(var(--u)*1.2) calc(var(--u)*1.5);font-weight:800;font-size:max(13px,calc(var(--u)*2.6))}
+.pal i{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;display:block}
 .pal button[aria-pressed="true"]{border-color:var(--accent-d);background:#FFF8D6}
-.paint{width:calc(var(--cell)*1.9);height:calc(var(--cell)*1.5);background:#fff;border-radius:2cqw;display:flex;align-items:center;justify-content:center;border:.4cqw solid #DDD6C6;touch-action:manipulation}
-.paint .ar{--fs:1.05;color:#fff;-webkit-text-stroke:.5cqw #37474F;paint-order:stroke fill}
+.paint{width:calc(var(--cell)*1.9);height:calc(var(--cell)*1.5);background:#fff;border-radius:calc(var(--u)*2);display:flex;align-items:center;justify-content:center;border:calc(var(--u)*.4) solid #DDD6C6;touch-action:manipulation}
+.paint .ar{--fs:1.05;color:#fff;-webkit-text-stroke:calc(var(--u)*.5) #37474F;paint-order:stroke fill}
 .paint.ok{border-color:var(--accent)}
 .paint.shake{animation:shake .38s}
-.tw{position:relative;width:min(100%,520px);margin:0 auto;background:#fff;border-radius:3cqw;overflow:hidden;border:.5cqw solid #DDD6C6}
-.tw canvas{position:absolute;inset:0;display:block}
+.tw{position:relative;width:min(100%,520px);margin:0 auto;background:#fff;border-radius:calc(var(--u)*3);overflow:hidden;border:calc(var(--u)*.5) solid #DDD6C6}
+.tw canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .tw .cd{touch-action:none;cursor:crosshair}
 .nav2{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
 .nav2 button.btn{background:#fff;border:2px solid #DDD6C6;border-radius:22px;min-width:46px;height:44px;padding:0 16px;font-weight:800;font-size:16px;white-space:nowrap}
 .nav2 .cnt{font-family:var(--disp);font-weight:800;font-size:17px;min-width:100px;text-align:center;white-space:nowrap}
-.dotsr{display:flex;gap:1.2cqw;flex-wrap:wrap;justify-content:center;margin-top:2.5cqw}
-.dotsr i{width:3cqw;height:3cqw;border-radius:50%;background:#fff;border:.4cqw solid #C9C2B0;display:block}
+.dotsr{display:flex;gap:calc(var(--u)*1.2);flex-wrap:wrap;justify-content:center;margin-top:calc(var(--u)*2.5)}
+.dotsr i{width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:#fff;border:calc(var(--u)*.4) solid #C9C2B0;display:block}
 .dotsr i.d{background:var(--accent);border-color:var(--accent)}
-.dotsr i.c{outline:.5cqw solid var(--accent-d)}
-.cta{display:block;margin:4cqw auto 0;background:var(--accent);color:#fff;font-family:var(--disp);font-weight:800;font-size:max(17px,3.6cqw);border-radius:6cqw;padding:1.8cqw 7cqw;box-shadow:0 .8cqw 0 var(--accent-d)}
-.refgrid{display:grid;gap:2cqw}
-.hc{background:#fff;border-radius:3cqw;padding:3cqw 2cqw;text-align:center;border:.6cqw solid var(--c)}
-.hc .nm{font-family:var(--disp);font-weight:800;font-size:3.6cqw;color:var(--c)}
-.hc .ar{--fs:1;font-size:15cqw;color:var(--c);display:block}
-.hc p{font-size:max(12px,2.3cqw);color:var(--mute);margin-top:1cqw;line-height:1.35}
-.hc .snd{font-family:var(--disp);font-weight:800;font-size:5cqw;color:var(--c);margin-top:1cqw}
-.sylrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;margin-top:2cqw}
-.syl{background:#fff;border-radius:2cqw;display:flex;align-items:center;justify-content:center;gap:4cqw;padding:.4cqw}
-.syl b{font-family:var(--disp);font-weight:800;font-size:3.4cqw;color:#777}
-.syl .ar{font-size:8cqw}
-.mz{background:#fff;border-radius:3cqw;padding:2cqw}
-.mz svg{width:100%;height:auto;max-height:calc(100vh - 250px);min-height:300px;display:block;touch-action:none;margin:0 auto}
+.dotsr i.c{outline:calc(var(--u)*.5) solid var(--accent-d)}
+.cta{display:block;margin:calc(var(--u)*4) auto 0;background:var(--accent);color:#fff;font-family:var(--disp);font-weight:800;font-size:max(17px,calc(var(--u)*3.6));border-radius:calc(var(--u)*6);padding:calc(var(--u)*1.8) calc(var(--u)*7);box-shadow:0 calc(var(--u)*.8) 0 var(--accent-d)}
+.refgrid{display:grid;gap:calc(var(--u)*2)}
+.hc{background:#fff;border-radius:calc(var(--u)*3);padding:calc(var(--u)*3) calc(var(--u)*2);text-align:center;border:calc(var(--u)*.6) solid var(--c)}
+.hc .nm{font-family:var(--disp);font-weight:800;font-size:calc(var(--u)*3.6);color:var(--c)}
+.hc .ar{--fs:1;font-size:calc(var(--u)*15);color:var(--c);display:block}
+.hc p{font-size:max(12px,calc(var(--u)*2.3));color:var(--mute);margin-top:calc(var(--u)*1);line-height:1.35}
+.hc .snd{font-family:var(--disp);font-weight:800;font-size:calc(var(--u)*5);color:var(--c);margin-top:calc(var(--u)*1)}
+.sylrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*2);margin-top:calc(var(--u)*2)}
+.syl{background:#fff;border-radius:calc(var(--u)*2);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*4);padding:calc(var(--u)*.4)}
+.syl b{font-family:var(--disp);font-weight:800;font-size:calc(var(--u)*3.4);color:#777}
+.syl .ar{font-size:calc(var(--u)*8)}
+.mz{background:#fff;border-radius:calc(var(--u)*3);padding:calc(var(--u)*2)}
+.mz svg{width:100%;height:auto;max-height:calc(100vh - 250px);max-height:calc(100dvh - 250px);min-height:300px;display:block;touch-action:none;margin:0 auto}
 /* quiz / hunt / memory */
-.qcount{font-weight:800;font-size:max(13px,2.6cqw);color:var(--mute);text-align:center;margin-bottom:2cqw}
-.qprompt{background:#fff;border-radius:3cqw;padding:4cqw 3cqw;text-align:center;margin-bottom:3cqw;min-height:30cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw}
-.qprompt .q{font-family:var(--disp);font-weight:800;font-size:max(18px,4.2cqw);color:var(--accent-d);line-height:1.1}
-.qprompt .big{display:flex;align-items:center;justify-content:center;gap:1cqw;flex-wrap:wrap}
-.qopts{display:grid;gap:2.5cqw}
-.opt{background:#fff;border:.6cqw solid #DDD6C6;border-radius:3cqw;box-shadow:0 .9cqw 0 #DDD6C6;min-height:20cqw;display:flex;align-items:center;justify-content:center;padding:1.5cqw;transition:transform .1s}
-.opt:active{transform:translateY(.6cqw)}
-.opt.good{background:#E6F7EC;border-color:#43A047;box-shadow:0 .9cqw 0 #43A047;animation:pop .3s}
-.opt.bad{background:#FFE7E4;border-color:#E57368;box-shadow:0 .9cqw 0 #E57368;opacity:.55;animation:shake .38s}
+.qcount{font-weight:800;font-size:max(13px,calc(var(--u)*2.6));color:var(--mute);text-align:center;margin-bottom:calc(var(--u)*2)}
+.qprompt{background:#fff;border-radius:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*3);text-align:center;margin-bottom:calc(var(--u)*3);min-height:calc(var(--u)*30);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2)}
+.qprompt .q{font-family:var(--disp);font-weight:800;font-size:max(18px,calc(var(--u)*4.2));color:var(--accent-d);line-height:1.1}
+.qprompt .big{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1);flex-wrap:wrap}
+.qopts{display:grid;gap:calc(var(--u)*2.5)}
+.opt{background:#fff;border:calc(var(--u)*.6) solid #DDD6C6;border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*.9) 0 #DDD6C6;min-height:calc(var(--u)*20);display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*1.5);transition:transform .1s}
+.opt:active{transform:translateY(calc(var(--u)*.6))}
+.opt.good{background:#E6F7EC;border-color:#43A047;box-shadow:0 calc(var(--u)*.9) 0 #43A047;animation:pop .3s}
+.opt.bad{background:#FFE7E4;border-color:#E57368;box-shadow:0 calc(var(--u)*.9) 0 #E57368;opacity:.55;animation:shake .38s}
 .opt.hl{animation:blink .7s ease-in-out 3}
-.opt .t{font-size:max(22px,7cqw);--fs:1}
-.opt .ar{font-size:max(30px,12cqw);--fs:1}
-.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw}
-.hcell{aspect-ratio:1;background:#fff;border:.5cqw solid #DDD6C6;border-radius:3cqw;box-shadow:0 .8cqw 0 #DDD6C6;display:flex;align-items:center;justify-content:center;padding:14%;position:relative}
-.hcell .t{font-size:11cqw;--fs:1}.hcell .ar{font-size:15cqw;--fs:1}
-.hcell.found{background:#E6F7EC;border-color:#43A047;box-shadow:0 .8cqw 0 #43A047;animation:pop .3s}
+.opt .t{font-size:max(22px,calc(var(--u)*7));--fs:1}.opt .t{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.1}
+.opt .ar{font-size:max(30px,calc(var(--u)*12));--fs:1}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2)}
+.hcell{aspect-ratio:1;background:#fff;border:calc(var(--u)*.5) solid #DDD6C6;border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*.8) 0 #DDD6C6;display:flex;align-items:center;justify-content:center;padding:14%;position:relative}
+.hcell .t{font-size:calc(var(--u)*11);--fs:1}.hcell .ar{font-size:calc(var(--u)*15);--fs:1}
+.hcell.found{background:#E6F7EC;border-color:#43A047;box-shadow:0 calc(var(--u)*.8) 0 #43A047;animation:pop .3s}
 .hcell.bad{animation:shake .38s;background:#FFE7E4}
 .hcell.hl{animation:blink .7s ease-in-out 3}
-.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqw}
-.mcard{aspect-ratio:.9;border-radius:3cqw;position:relative;perspective:100cqw;background:none}
-.mcard>span{position:absolute;inset:0;border-radius:3cqw;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .35s;padding:10%;overflow:hidden}
-.mcard .mf{background:var(--accent);border:.6cqw solid #fff;box-shadow:0 .9cqw 0 var(--accent-d)}
-.mcard .mf b{font-family:var(--disp);font-weight:800;font-size:11cqw;color:#fff;line-height:1;text-shadow:0 .6cqw 0 rgba(0,0,0,.18)}
-.mcard .mb{background:#fff;border:.5cqw solid #DDD6C6;box-shadow:0 .9cqw 0 #DDD6C6;transform:rotateY(180deg)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*2)}
+.mcard{aspect-ratio:.9;border-radius:calc(var(--u)*3);position:relative;perspective:calc(var(--u)*100);background:none}
+.mcard>span{position:absolute;inset:0;border-radius:calc(var(--u)*3);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .35s;padding:10%;overflow:hidden}
+.mcard .mf{background:var(--accent);border:calc(var(--u)*.6) solid #fff;box-shadow:0 calc(var(--u)*.9) 0 var(--accent-d)}
+.mcard .mf b{font-family:var(--disp);font-weight:800;font-size:calc(var(--u)*11);color:#fff;line-height:1;text-shadow:0 calc(var(--u)*.6) 0 rgba(0,0,0,.18)}
+.mcard .mb{background:#fff;border:calc(var(--u)*.5) solid #DDD6C6;box-shadow:0 calc(var(--u)*.9) 0 #DDD6C6;transform:rotateY(180deg)}
 .mcard.up .mf,.mcard.ok .mf{transform:rotateY(180deg)}
 .mcard.up .mb,.mcard.ok .mb{transform:rotateY(0)}
-.mcard.ok .mb{background:#E6F7EC;border-color:#43A047;box-shadow:0 .9cqw 0 #43A047}
-.mcard .t{font-size:8cqw;--fs:1}.mcard .ar{font-size:11cqw;--fs:1}
-.dcl{display:flex;flex-wrap:wrap;gap:.5cqw;justify-content:center;align-items:center;width:100%}
-.dcl i{width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--accent);display:block}
+.mcard.ok .mb{background:#E6F7EC;border-color:#43A047;box-shadow:0 calc(var(--u)*.9) 0 #43A047}
+.mcard .t{font-size:calc(var(--u)*8);--fs:1}.mcard .ar{font-size:calc(var(--u)*11);--fs:1}
+.dcl{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5);justify-content:center;align-items:center;width:100%}
+.dcl i{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;background:var(--accent);display:block}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:100;background:rgba(42,45,58,.5);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 .dlg{background:#fff;border-radius:30px;padding:20px 20px 18px;max-width:390px;width:100%;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.12);animation:pop .4s;margin:auto}
@@ -322,7 +326,14 @@ h1,h2,h3{text-wrap:balance}
 .dlg .btn1{justify-content:center;text-align:center}
 .win{display:flex;align-items:center;gap:10px;background:#FFF6D6;border-radius:16px;padding:8px 12px;margin-top:10px;text-align:left;font-weight:800;font-size:14px;line-height:1.25}
 .win .sv{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center}
+.win .sv{width:44px;height:44px;overflow:hidden;border-radius:10px}
+.win .sv>*:not(:first-child){display:none}
 .win .sv>*{max-height:100%;max-width:100%}
+.win .sv>svg,.win .sv>.fit{width:100%;height:100%}
+.win .sv>i{width:80%;aspect-ratio:1;display:block}
+.win .sv .t{font-size:14px;white-space:nowrap}.win .sv .t.sm{font-size:10px}.win .sv .ar{font-size:24px;line-height:1.5}
+.win>div:last-child{min-width:0}
+@media (max-height:640px){.dlg .mc{width:72px;height:72px}.dlg h3{font-size:28px}.dlg{padding:14px 16px}}
 .win .t{font-size:22px}.win .ar{font-size:28px}
 .win small{display:block;color:#8A7A3D;font-weight:700}
 .conf{position:fixed;top:-30px;pointer-events:none;z-index:110;animation:fall 1.8s ease-in forwards}
@@ -371,7 +382,8 @@ body{background-image:radial-gradient(circle at 8% 4%,#FFEFA8 0,transparent 20%)
 .acard.gold{border-color:#F2D45C;background:#FFFCEB;box-shadow:0 4px 0 #F2D45C}
 .aprev{height:80px;border-radius:16px;background-image:radial-gradient(rgba(0,0,0,.05) 1.2px,transparent 1.5px);background-size:12px 12px}
 .nav{border-radius:28px;padding:6px}
-.nav button{transition:background .15s,color .15s}
+.nav button{transition:background .15s,color .15s;white-space:nowrap}
+@media (max-width:350px){.nav button{font-size:11.5px}.tab{padding-left:4px;padding-right:4px}.tab small{font-size:10px}}
 .nav button[aria-current="page"]{background:var(--sky);box-shadow:0 3px 0 #1763B8}
 /* activity theme */
 .actwrap .ah h2{color:var(--accent-d)}
@@ -379,16 +391,16 @@ body{background-image:radial-gradient(circle at 8% 4%,#FFEFA8 0,transparent 20%)
 .actwrap .bubble{border-color:var(--accent-l);background:#fff;box-shadow:0 3px 0 var(--accent-l)}
 .pbar{height:14px;background:#fff;border:2px solid var(--accent-l)}
 .pbar i{background:linear-gradient(90deg,var(--accent),var(--accent));box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
-.board{border:.8cqw solid #fff;box-shadow:0 1.2cqw 0 rgba(0,0,0,.07),0 0 0 .4cqw var(--accent-l);background-color:var(--accent-l)}
-.slot{border:.5cqw dashed var(--accent);background:rgba(255,255,255,.92)}
+.board{border:calc(var(--u)*.8) solid #fff;box-shadow:0 calc(var(--u)*1.2) 0 rgba(0,0,0,.07),0 0 0 calc(var(--u)*.4) var(--accent-l);background-color:var(--accent-l)}
+.slot{border:calc(var(--u)*.5) dashed var(--accent);background:rgba(255,255,255,.92)}
 .slot.full{border-color:transparent}
-.piece{border:.5cqw solid #D3CBB6;box-shadow:0 1cqw 0 #CFC7B2,0 1.6cqw 2.2cqw rgba(0,0,0,.08)}
+.piece{border:calc(var(--u)*.5) solid #D3CBB6;box-shadow:0 calc(var(--u)*1) 0 #CFC7B2,0 calc(var(--u)*1.6) calc(var(--u)*2.2) rgba(0,0,0,.08)}
 .pieces .piece:nth-child(3n+1){rotate:-2deg}.pieces .piece:nth-child(3n+2){rotate:1.5deg}
 .piece.placed,.piece.drag{rotate:0deg}
-.tray{border:.6cqw dashed var(--accent);background:rgba(255,255,255,.75)}
+.tray{border:calc(var(--u)*.6) dashed var(--accent);background:rgba(255,255,255,.75)}
 .tlabel{color:var(--accent-d)}
-.opt,.hcell{border-radius:3.4cqw}
-.qprompt{border:.5cqw solid var(--accent-l)}
+.opt,.hcell{border-radius:calc(var(--u)*3.4)}
+.qprompt{border:calc(var(--u)*.5) solid var(--accent-l)}
 .ibtn:hover,.acard:hover{filter:brightness(1.02)}
 @media (max-width:420px){.hero h1{font-size:27px}.hero .mc{width:96px;height:96px}.bk .big{font-size:21px}.hrow .acard{flex-basis:140px}}
 .lkb{position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:50%;background:rgba(42,45,58,.78);color:#fff;display:flex;align-items:center;justify-content:center}.lkb .ui{width:16px;height:16px}
@@ -412,7 +424,7 @@ body{background-image:radial-gradient(circle at 8% 4%,#FFEFA8 0,transparent 20%)
 .stick{position:sticky;top:60px;z-index:20;margin:-16px -16px 6px;padding:12px 16px 2px;background:linear-gradient(180deg,var(--paper) 80%,rgba(255,251,242,0))}
 .stick .tabs{margin-bottom:8px}.stick .chips{margin-bottom:0;padding-bottom:8px}
 .bubble{padding:6px 8px;margin-bottom:8px;gap:8px}.bubble .mc{width:34px;height:34px}.bubble p{font-size:14px;line-height:1.3;cursor:pointer}
-.bubble.min p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble.min p{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
 .pbar{height:10px;margin-bottom:10px}.ah{margin-bottom:8px}
 .cards>.acard,.hrow>.acard,.books>.bk{animation:rise .4s both}
 .cards>.acard:nth-child(2),.books>.bk:nth-child(2){animation-delay:.05s}.cards>.acard:nth-child(3){animation-delay:.1s}.cards>.acard:nth-child(4){animation-delay:.15s}.cards>.acard:nth-child(n+5){animation-delay:.2s}
@@ -441,10 +453,14 @@ body{background-image:radial-gradient(circle at 8% 4%,#FFEFA8 0,transparent 20%)
 </style>
 </head>
 <body data-book="idn">
+<noscript><p style="padding:24px;font:16px sans-serif;text-align:center">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di pengaturan browser, lalu muat ulang.</p></noscript>
 <header class="top"><div class="top-in" id="topin"></div></header>
 <main id="app"></main>
 <nav class="nav" id="nav" aria-label="Menu utama"></nav>
 <script>
+var __errs=[];window.addEventListener('error',function(e){__errs.push(String(e&&e.message||'error'))});
+setTimeout(function(){try{var a=document.getElementById('app');if(a&&a.children.length)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;top:24px;z-index:9999;background:#fff;border:2px solid #E53935;border-radius:16px;padding:14px;font:15px/1.45 sans-serif;color:#333;text-align:center';d.innerHTML='<b>Aplikasi belum bisa dibuka di browser ini.</b><br>Coba perbarui iOS atau Safari, atau buka lewat Chrome.<br><small>Kode: '+(__errs[__errs.length-1]||'tidak ada').slice(0,90).replace(/</g,'')+'</small>';document.body.appendChild(d)}catch(x){}},2500);
+
 window.__D={"ICONS": {"apel": "<path d=\"M50 32 C22 20 6 50 22 76 C32 92 44 90 50 86 C56 90 68 92 78 76 C94 50 78 20 50 32Z\" fill=\"#E53935\"/><path d=\"M50 32 C50 22 54 14 60 9\" stroke=\"#6D4C41\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 24 C64 10 80 12 84 18 C76 30 62 30 56 24Z\" fill=\"#43A047\"/>", "bola": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"4\"/><polygon points=\"50,30 68,43 61,64 39,64 32,43\" fill=\"#333\"/><g stroke=\"#333\" stroke-width=\"3.5\" stroke-linecap=\"round\"><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"11\"/><line x1=\"68\" y1=\"43\" x2=\"86\" y2=\"37\"/><line x1=\"61\" y1=\"64\" x2=\"72\" y2=\"80\"/><line x1=\"39\" y1=\"64\" x2=\"28\" y2=\"80\"/><line x1=\"32\" y1=\"43\" x2=\"14\" y2=\"37\"/></g>", "rumah": "<rect x=\"20\" y=\"48\" width=\"60\" height=\"42\" fill=\"#FFD54F\"/><polygon points=\"12,50 50,16 88,50\" fill=\"#E53935\"/><rect x=\"44\" y=\"64\" width=\"15\" height=\"26\" fill=\"#8D6E63\"/><rect x=\"26\" y=\"57\" width=\"13\" height=\"13\" fill=\"#90CAF9\" stroke=\"#fff\" stroke-width=\"2\"/><rect x=\"63\" y=\"57\" width=\"11\" height=\"11\" fill=\"#90CAF9\" stroke=\"#fff\" stroke-width=\"2\"/>", "ikan": "<polygon points=\"72,50 94,30 94,70\" fill=\"#FB8C00\"/><ellipse cx=\"46\" cy=\"50\" rx=\"32\" ry=\"22\" fill=\"#FF9F43\"/><path d=\"M34 30 Q46 14 58 30Z\" fill=\"#FB8C00\"/><circle cx=\"30\" cy=\"45\" r=\"5\" fill=\"#fff\"/><circle cx=\"29\" cy=\"45\" r=\"2.6\" fill=\"#333\"/><path d=\"M20 56 Q26 60 32 56\" stroke=\"#B9650F\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>", "bunga": "<ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"17\" fill=\"#F06292\" transform=\"rotate(0 50 42)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"17\" fill=\"#F06292\" transform=\"rotate(60 50 42)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"17\" fill=\"#F06292\" transform=\"rotate(120 50 42)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"17\" fill=\"#F06292\" transform=\"rotate(180 50 42)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"17\" fill=\"#F06292\" transform=\"rotate(240 50 42)\"/><ellipse cx=\"50\" cy=\"26\" rx=\"11\" ry=\"17\" fill=\"#F06292\" transform=\"rotate(300 50 42)\"/><circle cx=\"50\" cy=\"42\" r=\"12\" fill=\"#FDD835\"/><path d=\"M50 56 V94\" stroke=\"#43A047\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M50 78 C62 66 76 70 80 76 C70 86 56 84 50 78Z\" fill=\"#66BB6A\"/>", "pohon": "<rect x=\"43\" y=\"56\" width=\"14\" height=\"36\" fill=\"#8D6E63\"/><circle cx=\"50\" cy=\"36\" r=\"26\" fill=\"#43A047\"/><circle cx=\"32\" cy=\"52\" r=\"18\" fill=\"#4CAF50\"/><circle cx=\"68\" cy=\"52\" r=\"18\" fill=\"#4CAF50\"/>", "matahari": "<line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(0 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(45 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(90 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(135 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(180 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(225 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(270 50 50)\"/><line x1=\"50\" y1=\"8\" x2=\"50\" y2=\"22\" stroke=\"#FB8C00\" stroke-width=\"6\" stroke-linecap=\"round\" transform=\"rotate(315 50 50)\"/><circle cx=\"50\" cy=\"50\" r=\"22\" fill=\"#FDD835\" stroke=\"#FBC02D\" stroke-width=\"3\"/>", "awan": "<g fill=\"#B0BEC5\"><circle cx=\"34\" cy=\"58\" r=\"20\"/><circle cx=\"56\" cy=\"46\" r=\"25\"/><circle cx=\"76\" cy=\"62\" r=\"16\"/><rect x=\"34\" y=\"58\" width=\"42\" height=\"20\"/></g>", "hujan": "<g fill=\"#90A4AE\"><circle cx=\"32\" cy=\"38\" r=\"16\"/><circle cx=\"52\" cy=\"28\" r=\"20\"/><circle cx=\"72\" cy=\"40\" r=\"14\"/><rect x=\"32\" y=\"38\" width=\"40\" height=\"16\"/></g><g fill=\"#42A5F5\"><path d=\"M28 66 q6 10 0 16 q-6 -6 0 -16Z\"/><path d=\"M50 62 q6 10 0 16 q-6 -6 0 -16Z\"/><path d=\"M72 66 q6 10 0 16 q-6 -6 0 -16Z\"/><path d=\"M39 84 q5 8 0 13 q-5 -5 0 -13Z\"/><path d=\"M61 84 q5 8 0 13 q-5 -5 0 -13Z\"/></g>", "bintang": "<polygon points=\"50.0,8.0 60.6,37.4 91.8,38.4 67.1,57.6 75.9,87.6 50.0,70.0 24.1,87.6 32.9,57.6 8.2,38.4 39.4,37.4\" fill=\"#FDD835\" stroke=\"#F9A825\" stroke-width=\"3\" stroke-linejoin=\"round\"/>", "hati": "<path d=\"M50 88 C10 58 6 30 26 20 C38 14 48 22 50 32 C52 22 62 14 74 20 C94 30 90 58 50 88Z\" fill=\"#E91E63\"/>", "senang": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#FFD54F\" stroke=\"#F9A825\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"42\" r=\"5.5\" fill=\"#333\"/><circle cx=\"64\" cy=\"42\" r=\"5.5\" fill=\"#333\"/><path d=\"M28 60 Q50 84 72 60\" stroke=\"#333\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"58\" r=\"5\" fill=\"#FF8A65\" opacity=\".6\"/><circle cx=\"76\" cy=\"58\" r=\"5\" fill=\"#FF8A65\" opacity=\".6\"/>", "sedih": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#FFD54F\" stroke=\"#F9A825\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"42\" r=\"5.5\" fill=\"#333\"/><circle cx=\"64\" cy=\"42\" r=\"5.5\" fill=\"#333\"/><path d=\"M32 72 Q50 54 68 72\" stroke=\"#333\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M68 52 q6 10 0 14 q-6 -4 0 -14Z\" fill=\"#42A5F5\"/>", "marah": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#EF9A9A\" stroke=\"#E53935\" stroke-width=\"3\"/><path d=\"M26 32 L44 40 M74 32 L56 40\" stroke=\"#333\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"48\" r=\"5\" fill=\"#333\"/><circle cx=\"64\" cy=\"48\" r=\"5\" fill=\"#333\"/><path d=\"M34 72 Q50 62 66 72\" stroke=\"#333\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>", "kaget": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#FFD54F\" stroke=\"#F9A825\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"40\" r=\"9\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><circle cx=\"64\" cy=\"40\" r=\"9\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"40\" r=\"3.5\" fill=\"#333\"/><circle cx=\"64\" cy=\"40\" r=\"3.5\" fill=\"#333\"/><ellipse cx=\"50\" cy=\"70\" rx=\"9\" ry=\"12\" fill=\"#333\"/><path d=\"M26 22 Q36 14 46 22 M54 22 Q64 14 74 22\" stroke=\"#333\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/>"}, "SHAPES": {"Lingkaran": "<circle cx=\"50\" cy=\"50\" r=\"40\" {a}/>", "Persegi": "<rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"3\" {a}/>", "Segitiga": "<polygon points=\"50,12 90,86 10,86\" stroke-linejoin=\"round\" {a}/>", "Persegi Panjang": "<rect x=\"6\" y=\"26\" width=\"88\" height=\"48\" rx=\"3\" {a}/>", "Bintang": "<polygon points=\"50.0,8.0 60.6,37.4 91.8,38.4 67.1,57.6 75.9,87.6 50.0,70.0 24.1,87.6 32.9,57.6 8.2,38.4 39.4,37.4\" stroke-linejoin=\"round\" {a}/>", "Hati": "<path d=\"M50 88 C10 58 6 30 26 20 C38 14 48 22 50 32 C52 22 62 14 74 20 C94 30 90 58 50 88Z\" {a}/>", "Belah Ketupat": "<polygon points=\"50,6 92,50 50,94 8,50\" stroke-linejoin=\"round\" {a}/>", "Oval": "<ellipse cx=\"50\" cy=\"50\" rx=\"44\" ry=\"30\" {a}/>"}, "STAR": "50.0,8.0 60.6,37.4 91.8,38.4 67.1,57.6 75.9,87.6 50.0,70.0 24.1,87.6 32.9,57.6 8.2,38.4 39.4,37.4", "HEART": "M50 88 C10 58 6 30 26 20 C38 14 48 22 50 32 C52 22 62 14 74 20 C94 30 90 58 50 88Z"};window.__GATE={"buy": "", "price": "", "wa": "", "free": ["idn-warna", "idn-hitung1", "hij-kenal", "hij-cocok1", "baca-kataGambar"]};
 const D=window.__D;
 const $=(s,r=document)=>r.querySelector(s);
@@ -486,6 +502,8 @@ const mascot=(mood='happy')=>{
 const DEF={sound:true,speech:true,level:'normal',hints:true};
 let DB={v:2,profiles:[],cur:null,set:{...DEF}};
 try{const r=localStorage.getItem('bbm2');if(r)DB=Object.assign(DB,JSON.parse(r))}catch(e){}
+const cleanName=t=>String(t||'').replace(/[<>&"'`\\]/g,'').trim().slice(0,14);
+try{DB.profiles.forEach(p=>{p.name=cleanName(p.name)||'Teman'})}catch(e){}
 DB.set=Object.assign({},DEF,DB.set);
 const save=()=>{try{localStorage.setItem('bbm2',JSON.stringify(DB))}catch(e){}};
 const me=()=>DB.profiles.find(p=>p.id===DB.cur)||DB.profiles[0]||null;
@@ -522,7 +540,7 @@ function toast(t){$$('.toast').forEach(x=>x.remove());const e=el(`<div class="to
 const S=(key,w=1,h=1,inner='',st='',cap=1)=>`<div class="slot${cap>1?' bin':''}" data-key="${key}" data-cap="${cap}" style="--w:${w};--h:${h};${st}">${inner}</div>`;
 const P=(key,html,w=1,h=1,o={})=>({key,html,w,h,...o});
 const CELL=(a,l)=>`<div class="cell">${a}${l?`<div class="lbl">${l}</div>`:''}</div>`;
-const GRID=(cols,items,gap='2cqw',st='')=>`<div class="g" style="grid-template-columns:repeat(${cols},minmax(0,1fr));gap:${gap};${st}">${items.join('')}</div>`;
+const GRID=(cols,items,gap='calc(var(--u)*2)',st='')=>`<div class="g" style="grid-template-columns:repeat(${cols},minmax(0,1fr));gap:${gap};${st}">${items.join('')}</div>`;
 const TXT=(t,c='#333',fs=.7)=>`<span class="t" style="color:${c};--fs:${fs}">${t}</span>`;
 const ARX=(t,c='#333',fs=.62,x='')=>`<span class="ar" lang="ar" dir="rtl" style="color:${c};--fs:${fs};${x}">${t}</span>`;
 const FIX=(inner,w=1,h=1)=>`<div class="fixed" style="--w:${w};--h:${h}">${inner}</div>`;
@@ -547,37 +565,37 @@ const CATS={mengenal:{n:'Mengenal',c:'#3B9BFF',l:'#E3F0FF',d:'#1763B8'},angka:{n
 
 /* ================= activity defs ================= */
 function countAct(id,title,a,b,ic,isz,how){return{id,cat:'angka',title,how,prev:()=>icon(ic),build(){
-  const rows=rng(a,b).map(k=>`<div class="crow">${S('n'+k,1.15,1.15)}<div class="icons">${Array(k).fill(`<span style="width:${isz}cqw;height:${isz}cqw">${icon(ic)}</span>`).join('')}</div></div>`).join('');
+  const rows=rng(a,b).map(k=>`<div class="crow">${S('n'+k,1.15,1.15)}<div class="icons">${Array(k).fill(`<span style="width:calc(var(--u)*${isz});height:calc(var(--u)*${isz})">${icon(ic)}</span>`).join('')}</div></div>`).join('');
   return{cell:13,board:`<div class="pwrap">${rows}</div>`,pieces:shuffle(rng(a,b).map(k=>P('n'+k,TXT(k,PAL[k%7],.85),1.15,1.15,{say:String(k)})))}}}}
 function hurufAct(id,title,L){return{id,cat:'huruf',title,how:'Tarik huruf kecil ke pasangan huruf besarnya.',prev:()=>`<span class="t">${L[0]}${L[0].toLowerCase()}</span>`,build(){
-  return{cell:15,board:GRID(5,L.map((c,i)=>`<div class="cell">${TXT(c,PAL[i%7],.75)}${S('l'+c)}</div>`),'2.4cqw 2cqw'),pieces:shuffle(L.map((c,i)=>P('l'+c,TXT(c.toLowerCase(),PAL[i%7],.75),1,1,{say:c})))}}}}
+  return{cell:15,board:GRID(5,L.map((c,i)=>`<div class="cell">${TXT(c,PAL[i%7],.75)}${S('l'+c)}</div>`),'calc(var(--u)*2.4) calc(var(--u)*2)'),pieces:shuffle(L.map((c,i)=>P('l'+c,TXT(c.toLowerCase(),PAL[i%7],.75),1,1,{say:c})))}}}}
 function susunAct(id,title,words){return{id,cat:'huruf',title,how:'Lihat gambarnya, lalu susun huruf-huruf menjadi nama gambar itu.',prev:()=>icon(words[0][1])+`<span class="t">${words[0][0].slice(0,2)}</span>`,build(){
-  const rows=words.map(([w,ic])=>`<div class="crow" style="gap:2.4cqw"><div style="width:15cqw;height:15cqw;flex:none">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${[...w].map(ch=>S('s'+ch,1,1.1)).join('')}</div></div>`).join('');
+  const rows=words.map(([w,ic])=>`<div class="crow" style="gap:calc(var(--u)*2.4)"><div style="width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${[...w].map(ch=>S('s'+ch,1,1.1)).join('')}</div></div>`).join('');
   const L=words.flatMap(([w])=>[...w]);
   return{cell:11,board:`<div class="pwrap">${rows}</div>`,pieces:shuffle(L.map(ch=>P('s'+ch,TXT(ch,PAL[ch.charCodeAt(0)%7],.8),1,1.1,{say:ch})))}}}}
 
 const IDN=[
  {id:'warna',cat:'mengenal',title:'Cocokkan Warna',how:'Tarik kartu warna ke lingkaran yang warnanya sama.',prev:()=>COLORS.slice(0,2).map(c=>`<i style="background:${c[1]};border-radius:50%"></i>`).join(''),build(){
-  return{cell:17,board:GRID(4,COLORS.map(([n,c])=>CELL(S('c'+n,1,1,'',`border:1.8cqw solid ${c};border-radius:50%;background:#fff`),n)),'3cqw 2cqw'),
+  return{cell:17,board:GRID(4,COLORS.map(([n,c])=>CELL(S('c'+n,1,1,'',`border:calc(var(--u)*1.8) solid ${c};border-radius:50%;background:#fff`),n)),'calc(var(--u)*3) calc(var(--u)*2)'),
    pieces:shuffle(COLORS.map(([n,c])=>P('c'+n,`<i class="fill" style="background:${c}"></i>`,1,1,{say:n,round:true})))}}},
  {id:'bentuk',cat:'mengenal',title:'Cocokkan Bentuk',how:'Tarik kartu bentuk ke bayangan bentuk yang sama.',prev:()=>[icon('bintang'),icon('hati')].join(''),build(){
-  return{cell:17,board:GRID(4,SHP.map(([n,c])=>CELL(S('s'+n,1,1,`<div class="pad">${shape(n,'#fff','#9AA6B2',3.5)}</div>`),n)),'3cqw 2cqw'),
+  return{cell:17,board:GRID(4,SHP.map(([n,c])=>CELL(S('s'+n,1,1,`<div class="pad">${shape(n,'#fff','#9AA6B2',3.5)}</div>`),n)),'calc(var(--u)*3) calc(var(--u)*2)'),
    pieces:shuffle(SHP.map(([n,c])=>P('s'+n,`<div class="pad">${shape(n,c,'#333',2.5)}</div>`,1,1,{say:n})))}}},
  {id:'besar',cat:'mengenal',title:'Besar & Kecil',how:'Gambar besar ke bayangan besar, gambar kecil ke bayangan kecil.',prev:()=>`<span style="height:100%">${icon('apel')}</span><span style="height:50%;align-self:flex-end">${icon('apel')}</span>`,build(){
   const O=['apel','bunga','pohon','ikan'];
-  const col=(lab,sz,pre)=>`<div style="background:#fff;border-radius:2.5cqw;padding:2cqw;width:100%"><div class="lbl" style="font-size:3.6cqw;margin-bottom:1.5cqw;color:var(--accent-d)">${lab}</div>${GRID(2,O.map(o=>S(pre+o,sz,sz,`<div class="pad ghost" style="padding:10%">${icon(o)}</div>`)),'1.6cqw')}</div>`;
-  return{cell:13,board:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw">${col('BESAR',1.5,'B')}${col('KECIL',.8,'K')}</div>`,
+  const col=(lab,sz,pre)=>`<div style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*2);width:100%"><div class="lbl" style="font-size:calc(var(--u)*3.6);margin-bottom:calc(var(--u)*1.5);color:var(--accent-d)">${lab}</div>${GRID(2,O.map(o=>S(pre+o,sz,sz,`<div class="pad ghost" style="padding:10%">${icon(o)}</div>`)),'calc(var(--u)*1.6)')}</div>`;
+  return{cell:13,board:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.5)">${col('BESAR',1.5,'B')}${col('KECIL',.8,'K')}</div>`,
    pieces:shuffle([...O.map(o=>P('B'+o,`<div class="pad">${icon(o)}</div>`,1.5,1.5,{say:o+' besar'})),...O.map(o=>P('K'+o,`<div class="pad" style="padding:8%">${icon(o)}</div>`,.8,.8,{say:o+' kecil'}))])}}},
  {id:'perasaan',cat:'mengenal',title:'Perasaanku',how:'Cocokkan kata dengan wajahnya. Lalu pilih wajah untuk perasaanmu hari ini.',prev:()=>icon('senang')+icon('sedih'),build(){
   const F=[['Senang','senang'],['Sedih','sedih'],['Marah','marah'],['Terkejut','kaget']];
-  return{cell:10,board:GRID(4,F.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:2.5cqw;padding:1.6cqw .6cqw;width:100%"><div style="width:18cqw;height:18cqw">${icon(i)}</div>${S('f'+w,2,.8)}</div>`),'1.6cqw')+`<div class="panel"><div class="t" style="color:var(--accent-d)">Hari ini aku merasa…</div>${S('free',2.4,2.4)}</div>`,
+  return{cell:10,board:GRID(4,F.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*1.6) calc(var(--u)*.6);width:100%"><div style="width:calc(var(--u)*18);height:calc(var(--u)*18)">${icon(i)}</div>${S('f'+w,2,.8)}</div>`),'calc(var(--u)*1.6)')+`<div class="panel"><div class="t" style="color:var(--accent-d)">Hari ini aku merasa…</div>${S('free',2.4,2.4)}</div>`,
    pieces:shuffle([...F.map(([w])=>P('f'+w,TXT(w,'#B0245C',.3),2,.85,{say:w})),...F.map(([w,i])=>P('free',`<div class="pad" style="padding:6%">${icon(i)}</div>`,1.7,1.7,{opt:true}))])}}},
  {id:'cuaca',cat:'mengenal',title:'Cuaca Hari Ini',how:'Cocokkan kata dengan gambar cuaca, lalu pilih cuaca hari ini.',prev:()=>icon('matahari')+icon('hujan'),build(){
   const F=[['Cerah','matahari'],['Berawan','awan'],['Hujan','hujan']];
-  return{cell:10,board:GRID(3,F.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:2.5cqw;padding:2cqw;width:100%"><div style="width:26cqw;height:26cqw">${icon(i)}</div>${S('c'+w,2.7,.9)}</div>`),'2cqw')+`<div class="panel"><div class="t" style="color:var(--accent-d)">Cuaca hari ini…</div>${S('free',2.4,2.4)}</div>`,
+  return{cell:10,board:GRID(3,F.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*2);width:100%"><div style="width:calc(var(--u)*26);height:calc(var(--u)*26)">${icon(i)}</div>${S('c'+w,2.7,.9)}</div>`),'calc(var(--u)*2)')+`<div class="panel"><div class="t" style="color:var(--accent-d)">Cuaca hari ini…</div>${S('free',2.4,2.4)}</div>`,
    pieces:shuffle([...F.map(([w])=>P('c'+w,TXT(w,'#1763B8',.34),2.7,.95,{say:w})),...F.map(([w,i])=>P('free',`<div class="pad" style="padding:6%">${icon(i)}</div>`,1.7,1.7,{opt:true}))])}}},
  {id:'hari',cat:'mengenal',title:'Hari dalam Seminggu',how:'Susun nama hari dari nomor 1 sampai 7.',prev:()=>`<span class="t">Senin</span>`,build(){
-  return{cell:10,board:`<div class="pwrap" style="gap:1.4cqw">${DAYS.map((d,k)=>`<div class="drow"><i class="dot" style="background:${PAL[k]}">${k+1}</i>${S('d'+k,5.2,.9)}<small>${k<5?'hari sekolah/kerja':'hari libur'}</small></div>`).join('')}</div>`,
+  return{cell:10,board:`<div class="pwrap" style="gap:calc(var(--u)*1.4)">${DAYS.map((d,k)=>`<div class="drow"><i class="dot" style="background:${PAL[k]}">${k+1}</i>${S('d'+k,5.2,.9)}<small>${k<5?'hari sekolah/kerja':'hari libur'}</small></div>`).join('')}</div>`,
    pieces:shuffle(DAYS.map((d,k)=>P('d'+k,TXT(d,PALD[k],.4),3.4,.95,{say:d})))}}},
  countAct('hitung1','Berhitung 1–5',1,5,'apel',10.5,'Hitung gambar di tiap baris, lalu tarik angka yang tepat.'),
  countAct('hitung2','Berhitung 6–10',6,10,'bintang',7.4,'Hitung bintang di tiap baris, lalu tarik angka yang tepat.'),
@@ -589,7 +607,7 @@ const IDN=[
  hurufAct('hurufNZ','Huruf N–Z',[...'NOPQRSTUVWXYZ']),
  {id:'kata',cat:'huruf',title:'Gambar & Kata',how:'Tarik kartu kata ke bawah gambar yang sesuai.',prev:()=>icon('rumah')+icon('ikan'),build(){
   const W=PICS.slice(0,6);
-  return{cell:12,board:GRID(3,W.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:2.5cqw;padding:2cqw;width:100%"><div style="width:22cqw;height:22cqw">${icon(i)}</div>${S('w'+w,2.3,.85)}</div>`),'2.4cqw'),
+  return{cell:12,board:GRID(3,W.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*2);width:100%"><div style="width:calc(var(--u)*22);height:calc(var(--u)*22)">${icon(i)}</div>${S('w'+w,2.3,.85)}</div>`),'calc(var(--u)*2.4)'),
    pieces:shuffle(W.map(([w])=>P('w'+w,TXT(w,'#1763B8',.34),2.3,.9,{say:w})))}}},
  susunAct('susun1','Susun Kata 1',[['apel','apel'],['bola','bola'],['ikan','ikan']]),
  susunAct('susun2','Susun Kata 2',[['bunga','bunga'],['pohon','pohon'],['rumah','rumah']]),
@@ -606,12 +624,12 @@ const IDN=[
  {id:'memory1',cat:'game',isNew:1,title:'Pasangan Gambar',how:'Balik dua kartu. Temukan semua pasangan gambar yang sama.',prev:()=>icon('apel')+icon('bola'),memory:()=>pick(PICS,6).map(([n,i])=>({a:icon(i),b:icon(i),cols:4}))},
  {id:'memory2',cat:'game',isNew:1,title:'Angka & Jumlah',how:'Pasangkan kartu angka dengan kartu titik yang jumlahnya sama.',prev:()=>`<span class="t">3</span>`,memory:()=>pick(rng(1,9),6).map(n=>({a:TXT(n,PAL[n%7],1),b:`<div class="dcl">${Array(n).fill('<i></i>').join('')}</div>`}))},
  {id:'memory3',cat:'game',isNew:1,title:'Besar & Kecil Huruf',how:'Pasangkan huruf besar dengan huruf kecilnya.',prev:()=>`<span class="t">Bb</span>`,memory:()=>pick([...'ABCDEFGHJKMNPRST'],6).map((c,i)=>({a:TXT(c,PAL[i%7],1),b:TXT(c.toLowerCase(),PAL[i%7],1)}))},
- {id:'kuisWarna',cat:'game',isNew:1,title:'Kuis Warna',how:'Lihat warnanya, lalu pilih namanya yang benar.',prev:()=>`<i style="background:#E53935;border-radius:50%"></i>`,quiz:()=>Array.from({length:8},()=>{const [n,c]=COLORS[Math.random()*8|0];const w=pick(COLORS.filter(x=>x[0]!==n),2);return{say:'Warna apa ini?',prompt:`<div style="width:22cqw;height:22cqw;border-radius:50%;background:${c};border:1cqw solid #fff;box-shadow:0 0 0 .6cqw #DDD6C6"></div><div class="q">Warna apa ini?</div>`,cols:3,opts:shuffle([{html:TXT(n,'#333',1),ok:1},...w.map(x=>({html:TXT(x[0],'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.9')}))}})},
- {id:'kuisAngka',cat:'game',isNew:1,title:'Kuis Angka',how:'Hitung gambarnya, lalu pilih angka yang tepat.',prev:()=>`<span class="t">?</span>`,quiz:()=>Array.from({length:8},()=>{const n=1+(Math.random()*10|0),ic=['apel','bintang','bola','ikan','bunga'][Math.random()*5|0];const w=pick(rng(1,10).filter(x=>x!==n&&Math.abs(x-n)<=3),3);return{say:'Ada berapa?',prompt:`<div class="big">${Array(n).fill(`<span style="width:${n>6?7:9}cqw;height:${n>6?7:9}cqw;display:block">${icon(ic)}</span>`).join('')}</div><div class="q">Ada berapa?</div>`,cols:4,opts:shuffle([{html:TXT(n,'#333',1),ok:1},...w.map(x=>({html:TXT(x,'#333',1)}))])}})},
- {id:'kuisHuruf',cat:'game',isNew:1,title:'Kuis Huruf',how:'Lihat huruf besar, lalu pilih huruf kecilnya.',prev:()=>`<span class="t">A?</span>`,quiz:()=>pick([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],8).map(c=>{const sim={B:'dpq',D:'bpq',P:'bdq',Q:'bdp',M:'nw',N:'mu',U:'nv',W:'mv'}[c];const pool=(sim?[...sim]:[]).concat(pick([...'abcdefghijklmnoprstu'].filter(x=>x!==c.toLowerCase()),3)).filter(x=>x!==c.toLowerCase());return{say:'Mana huruf kecilnya '+c+'?',prompt:`<div class="t" style="--fs:1;font-size:22cqw;color:var(--accent-d)">${c}</div><div class="q">Mana huruf kecilnya?</div>`,cols:4,opts:shuffle([{html:TXT(c.toLowerCase(),'#333',1),ok:1},...[...new Set(pool)].slice(0,3).map(x=>({html:TXT(x,'#333',1)}))])}})},
- {id:'kuisHari',cat:'game',isNew:1,title:'Kuis Hari',how:'Jawab pertanyaan tentang urutan hari.',prev:()=>`<span class="t">Rabu?</span>`,quiz:()=>Array.from({length:8},()=>{const i=Math.random()*7|0,after=Math.random()<.5,ans=(i+(after?1:6))%7;const w=pick(DAYS.filter((d,k)=>k!==ans&&k!==i),3);return{say:after?`Setelah hari ${DAYS[i]} adalah hari apa?`:`Sebelum hari ${DAYS[i]} adalah hari apa?`,prompt:`<div class="q" style="font-size:max(20px,5cqw)">${after?'Setelah':'Sebelum'} hari <b style="color:${PALD[i]}">${DAYS[i]}</b> adalah hari…</div>`,cols:2,opts:shuffle([{html:TXT(DAYS[ans],'#333',1),ok:1},...w.map(x=>({html:TXT(x,'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.8')}))}})},
- {id:'cariGambar',cat:'game',isNew:1,title:'Cari Gambar',how:'Ketuk semua gambar yang sama dengan contoh. Ada 4 di tiap ronde.',prev:()=>icon('apel')+icon('ikan'),hunt:()=>pick(PICS,4).map(([n,ic])=>({prompt:`<div style="width:16cqw;height:16cqw;margin:0 auto">${icon(ic)}</div><div class="q" style="text-align:center">Temukan semua <b>${n}</b></div>`,cells:shuffle([...Array(4).fill({html:icon(ic),ok:1}),...pick(PICS.filter(x=>x[1]!==ic),8).map(x=>({html:icon(x[1])}))])}))},
- {id:'cariHuruf',cat:'game',isNew:1,title:'Cari Huruf',how:'Ketuk semua huruf yang sama dengan contoh. Awas, bentuknya mirip!',prev:()=>`<span class="t">b d</span>`,hunt:()=>shuffle([['b','dpq'],['d','bpq'],['p','bdq'],['q','bdp']]).map(([t,s])=>({prompt:`<div class="t" style="--fs:1;font-size:16cqw;color:var(--accent-d);text-align:center">${t}</div><div class="q" style="text-align:center">Temukan semua huruf <b>${t}</b></div>`,cells:shuffle([...Array(4).fill({html:TXT(t,'#333',1),ok:1}),...Array.from({length:8},()=>({html:TXT(s[Math.random()*3|0],'#333',1)}))])}))},
+ {id:'kuisWarna',cat:'game',isNew:1,title:'Kuis Warna',how:'Lihat warnanya, lalu pilih namanya yang benar.',prev:()=>`<i style="background:#E53935;border-radius:50%"></i>`,quiz:()=>Array.from({length:8},()=>{const [n,c]=COLORS[Math.random()*8|0];const w=pick(COLORS.filter(x=>x[0]!==n),2);return{say:'Warna apa ini?',prompt:`<div style="width:calc(var(--u)*22);height:calc(var(--u)*22);border-radius:50%;background:${c};border:calc(var(--u)*1) solid #fff;box-shadow:0 0 0 calc(var(--u)*.6) #DDD6C6"></div><div class="q">Warna apa ini?</div>`,cols:3,opts:shuffle([{html:TXT(n,'#333',1),ok:1},...w.map(x=>({html:TXT(x[0],'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.9')}))}})},
+ {id:'kuisAngka',cat:'game',isNew:1,title:'Kuis Angka',how:'Hitung gambarnya, lalu pilih angka yang tepat.',prev:()=>`<span class="t">?</span>`,quiz:()=>Array.from({length:8},()=>{const n=1+(Math.random()*10|0),ic=['apel','bintang','bola','ikan','bunga'][Math.random()*5|0];const w=pick(rng(1,10).filter(x=>x!==n&&Math.abs(x-n)<=3),3);return{say:'Ada berapa?',prompt:`<div class="big">${Array(n).fill(`<span style="width:calc(var(--u)*${n>6?7:9});height:calc(var(--u)*${n>6?7:9});display:block">${icon(ic)}</span>`).join('')}</div><div class="q">Ada berapa?</div>`,cols:4,opts:shuffle([{html:TXT(n,'#333',1),ok:1},...w.map(x=>({html:TXT(x,'#333',1)}))])}})},
+ {id:'kuisHuruf',cat:'game',isNew:1,title:'Kuis Huruf',how:'Lihat huruf besar, lalu pilih huruf kecilnya.',prev:()=>`<span class="t">A?</span>`,quiz:()=>pick([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],8).map(c=>{const sim={B:'dpq',D:'bpq',P:'bdq',Q:'bdp',M:'nw',N:'mu',U:'nv',W:'mv'}[c];const pool=(sim?[...sim]:[]).concat(pick([...'abcdefghijklmnoprstu'].filter(x=>x!==c.toLowerCase()),3)).filter(x=>x!==c.toLowerCase());return{say:'Mana huruf kecilnya '+c+'?',prompt:`<div class="t" style="--fs:1;font-size:calc(var(--u)*22);color:var(--accent-d)">${c}</div><div class="q">Mana huruf kecilnya?</div>`,cols:4,opts:shuffle([{html:TXT(c.toLowerCase(),'#333',1),ok:1},...[...new Set(pool)].slice(0,3).map(x=>({html:TXT(x,'#333',1)}))])}})},
+ {id:'kuisHari',cat:'game',isNew:1,title:'Kuis Hari',how:'Jawab pertanyaan tentang urutan hari.',prev:()=>`<span class="t">Rabu?</span>`,quiz:()=>Array.from({length:8},()=>{const i=Math.random()*7|0,after=Math.random()<.5,ans=(i+(after?1:6))%7;const w=pick(DAYS.filter((d,k)=>k!==ans&&k!==i),3);return{say:after?`Setelah hari ${DAYS[i]} adalah hari apa?`:`Sebelum hari ${DAYS[i]} adalah hari apa?`,prompt:`<div class="q" style="font-size:max(20px,calc(var(--u)*5))">${after?'Setelah':'Sebelum'} hari <b style="color:${PALD[i]}">${DAYS[i]}</b> adalah hari…</div>`,cols:2,opts:shuffle([{html:TXT(DAYS[ans],'#333',1),ok:1},...w.map(x=>({html:TXT(x,'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.8')}))}})},
+ {id:'cariGambar',cat:'game',isNew:1,title:'Cari Gambar',how:'Ketuk semua gambar yang sama dengan contoh. Ada 4 di tiap ronde.',prev:()=>icon('apel')+icon('ikan'),hunt:()=>pick(PICS,4).map(([n,ic])=>({prompt:`<div style="width:calc(var(--u)*16);height:calc(var(--u)*16);margin:0 auto">${icon(ic)}</div><div class="q" style="text-align:center">Temukan semua <b>${n}</b></div>`,cells:shuffle([...Array(4).fill({html:icon(ic),ok:1}),...pick(PICS.filter(x=>x[1]!==ic),8).map(x=>({html:icon(x[1])}))])}))},
+ {id:'cariHuruf',cat:'game',isNew:1,title:'Cari Huruf',how:'Ketuk semua huruf yang sama dengan contoh. Awas, bentuknya mirip!',prev:()=>`<span class="t">b d</span>`,hunt:()=>shuffle([['b','dpq'],['d','bpq'],['p','bdq'],['q','bdp']]).map(([t,s])=>({prompt:`<div class="t" style="--fs:1;font-size:calc(var(--u)*16);color:var(--accent-d);text-align:center">${t}</div><div class="q" style="text-align:center">Temukan semua huruf <b>${t}</b></div>`,cells:shuffle([...Array(4).fill({html:TXT(t,'#333',1),ok:1}),...Array.from({length:8},()=>({html:TXT(s[Math.random()*3|0],'#333',1)}))])}))},
 ];
 const HIJ=[
  {id:'kenal',cat:'mengenal',title:'Kenali Huruf',how:'Ketuk setiap huruf untuk melihat nama dan titiknya. Ketuk ke-28 huruf.',prev:()=>`<span class="ar">ا ب ت</span>`,custom:mountKenal},
@@ -620,76 +638,76 @@ const HIJ=[
  {id:'urutan',cat:'huruf',title:'Urutan Hijaiyah',how:'Lengkapi urutan huruf. Baca dari kanan ke kiri.',prev:()=>`<span class="ar">ث ب ا</span>`,build(){
   const bl=[[1,3,5],[8,10,12],[15,17,19],[22,24,26]],all=bl.flat();
   const rows=[0,1,2,3].map(r=>`<div class="prow2" style="direction:rtl">${rng(r*7,r*7+6).map(i=>bl[r].includes(i)?S('h'+H[i][0],1,1.2):FIX(ARX(H[i][0],'#0B7A5C',.62),1,1.2)).join('')}</div>`).join('');
-  return{cell:11.2,board:`<div class="lbl" style="font-size:2.6cqw;color:#777;margin-bottom:2cqw">← Baca dari kanan ke kiri ←</div><div class="pwrap">${rows}</div>`,pieces:shuffle(all.map(i=>P('h'+H[i][0],ARX(H[i][0],hcol(i),.62),1.4,1.4)))}}},
+  return{cell:11.2,board:`<div class="lbl" style="font-size:calc(var(--u)*2.6);color:#777;margin-bottom:calc(var(--u)*2)">← Baca dari kanan ke kiri ←</div><div class="pwrap">${rows}</div>`,pieces:shuffle(all.map(i=>P('h'+H[i][0],ARX(H[i][0],hcol(i),.62),1.4,1.4)))}}},
  {id:'titik',cat:'logika',title:'Hitung Titiknya',how:'Hitung titik pada huruf, lalu tarik ke kolom yang sesuai.',prev:()=>`<span style="display:flex;gap:4px;align-items:center;aspect-ratio:auto"><i style="width:14px;height:14px;border-radius:50%;background:#F06292"></i><i style="width:14px;height:14px;border-radius:50%;background:#F06292"></i></span>`,build(){
   const sel=[["ا",0],["ح",0],["د",0],["ب",1],["ج",1],["ن",1],["خ",1],["ت",2],["ق",2],["ي",2],["ث",3],["ش",3]];
   const cap=[3,4,3,2],tt=['Tanpa titik','1 titik','2 titik','3 titik'];
-  const cols=[0,1,2,3].map(k=>`<div class="colhead"><div class="dots">${k?Array(k).fill(`<i style="background:${PAL[k]}"></i>`).join(''):'<span style="font-size:2.4cqw;color:#999">—</span>'}</div><div class="lbl" style="font-size:2.9cqw;color:var(--accent-d)">${tt[k]}</div>${S('g'+k,2.5,3.5,'','',cap[k])}</div>`);
-  return{cell:8,board:GRID(4,cols,'1.5cqw'),pieces:shuffle(sel.map(([c,k],i)=>P('g'+k,ARX(c,hcol(i+1),.78),1.3,1.3)))}}},
+  const cols=[0,1,2,3].map(k=>`<div class="colhead"><div class="dots">${k?Array(k).fill(`<i style="background:${PAL[k]}"></i>`).join(''):'<span style="font-size:calc(var(--u)*2.4);color:#999">—</span>'}</div><div class="lbl" style="font-size:calc(var(--u)*2.9);color:var(--accent-d)">${tt[k]}</div>${S('g'+k,2.5,3.5,'','',cap[k])}</div>`);
+  return{cell:8,board:GRID(4,cols,'calc(var(--u)*1.5)'),pieces:shuffle(sel.map(([c,k],i)=>P('g'+k,ARX(c,hcol(i+1),.78),1.3,1.3)))}}},
  {id:'warnai',cat:'logika',title:'Warnai Huruf',how:'Pilih warna, lalu ketuk huruf sesuai jumlah titiknya.',prev:()=>`<span class="ar" style="color:#fff;-webkit-text-stroke:2px #37474F">ب</span>`,custom:mountWarnai},
  {id:'harakat',cat:'mengenal',title:'Tiga Harakat',how:'Harakat adalah tanda baca pendek: a, i, u. Pelajari dulu, lalu main Cocokkan Bunyi.',prev:()=>`<span class="ar" style="color:#E53935">بَ</span><span class="ar" style="color:#1E88E5">بِ</span>`,custom:mountHarakat},
  bunyiAct('bunyi1','Bunyi: Ba Ta Tsa',[['ب','b'],['ت','t'],['ث','ts']]),
  bunyiAct('bunyi2','Bunyi: Ja Ha Kha',[['ج','j'],['ح','h'],['خ','kh']]),
  {id:'bentuk',cat:'huruf',title:'Bentuk Huruf',how:'Huruf berubah bentuk di awal, tengah, dan akhir. Tarik kartu ke tempatnya.',prev:()=>`<span class="ar">بـ ـبـ</span>`,build(){
   const L=['ب','ح','ع','م'],pos=[['awal',c=>c+TW],['tengah',c=>TW+c+TW],['akhir',c=>TW+c]];
-  const hdr=`<div class="lbl" style="font-size:2.8cqw;color:#fff;background:var(--accent);border-radius:1.5cqw;padding:1cqw 0;width:100%">`;
+  const hdr=`<div class="lbl" style="font-size:calc(var(--u)*2.8);color:#fff;background:var(--accent);border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*1) 0;width:100%">`;
   const cells=[`<span></span>`,...pos.map(p=>hdr+p[0]+'</div>')],pcs=[];
-  L.forEach((c,i)=>{cells.push(`<div class="lbl" style="font-size:3.4cqw">${H[HI[c]][1]}</div>`);pos.forEach(([n,f])=>{cells.push(S('f'+c+n,1.75,1.2));pcs.push(P('f'+c+n,ARX(f(c),hcol(i),.7),1.75,1.2))})});
-  return{cell:12,board:GRID(4,cells,'1.8cqw','grid-template-columns:.9fr 1fr 1fr 1fr;align-items:center'),pieces:shuffle(pcs)}}},
+  L.forEach((c,i)=>{cells.push(`<div class="lbl" style="font-size:calc(var(--u)*3.4)">${H[HI[c]][1]}</div>`);pos.forEach(([n,f])=>{cells.push(S('f'+c+n,1.75,1.2));pcs.push(P('f'+c+n,ARX(f(c),hcol(i),.7),1.75,1.2))})});
+  return{cell:12,board:GRID(4,cells,'calc(var(--u)*1.8)','grid-template-columns:.9fr 1fr 1fr 1fr;align-items:center'),pieces:shuffle(pcs)}}},
  {id:'angka',cat:'angka',title:'Angka Arab 1–10',how:'Hitung bintang, lalu tarik angka Arab yang sesuai.',prev:()=>`<span class="ar">١ ٢ ٣</span>`,build(){
   const N=["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"];
-  const rows=N.map((n,k)=>`<div class="crow" style="gap:1.4cqw;padding:1cqw">${S('a'+k,1.15,1.15)}<div class="icons" style="width:25cqw">${Array(k+1).fill(`<span style="width:4.6cqw;height:4.6cqw">${icon('bintang')}</span>`).join('')}</div></div>`);
-  return{cell:11,board:GRID(2,rows,'1.8cqw'),pieces:shuffle(N.map((n,k)=>P('a'+k,`<div style="text-align:center;line-height:1">${ARX(n,hcol(k),.68)}<div style="font-size:max(10px,1.6cqw);color:#999;font-weight:800;margin-top:-.6cqw">${k+1}</div></div>`,1.15,1.15)))}}},
+  const rows=N.map((n,k)=>`<div class="crow" style="gap:calc(var(--u)*1.4);padding:calc(var(--u)*1)">${S('a'+k,1.15,1.15)}<div class="icons" style="width:calc(var(--u)*25)">${Array(k+1).fill(`<span style="width:calc(var(--u)*4.6);height:calc(var(--u)*4.6)">${icon('bintang')}</span>`).join('')}</div></div>`);
+  return{cell:11,board:GRID(2,rows,'calc(var(--u)*1.8)'),pieces:shuffle(N.map((n,k)=>P('a'+k,`<div style="text-align:center;line-height:1.25">${ARX(n,hcol(k),.62,'line-height:1.25')}<div style="font-size:max(10px,calc(var(--u)*1.6));color:#999;font-weight:800;margin-top:calc(var(--u)*-.6)">${k+1}</div></div>`,1.15,1.15)))}}},
  {id:'tebal',cat:'motorik',title:'Menebalkan Huruf',how:'Tebalkan huruf abu-abu dengan jari sampai penuh. Ada 28 huruf.',prev:()=>`<span class="ar" style="color:#C5CDD5">ع</span>`,custom:mountTebal},
  {id:'memory1',cat:'game',isNew:1,title:'Pasangan Huruf & Nama',how:'Pasangkan kartu huruf hijaiyah dengan nama hurufnya.',prev:()=>`<span class="ar">ب</span>`,memory:()=>pick(H,6).map(h=>({a:ARX(h[0],hcol(HI[h[0]]),1),b:TXT(h[1],'#333',1)}))},
  {id:'memory2',cat:'game',isNew:1,title:'Pasangan Bunyi',how:'Pasangkan huruf berharakat dengan tulisan bunyinya.',prev:()=>`<span class="ar" style="color:#E53935">بَ</span>`,memory:()=>pick(SYL.flatMap(([c,l])=>HK.map(([n,d,h,v,col])=>({a:ARX(c+h,col,1),b:TXT(l+v,'#333',1)}))),6)},
- {id:'kuisHuruf',cat:'game',isNew:1,title:'Kuis Huruf',how:'Baca nama huruf, lalu pilih huruf hijaiyah yang benar.',prev:()=>`<span class="t">Ba'?</span>`,quiz:()=>pick(H,8).map(h=>{const g=GROUPS.find(x=>x.includes(h[0]))||'';const pool=shuffle([...g].filter(x=>x!==h[0]).concat(pick(H.map(x=>x[0]).filter(x=>x!==h[0]),4))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);return{prompt:`<div class="q" style="font-size:max(20px,5cqw)">Mana huruf <b style="color:#0B7A5C">${h[1]}</b>?</div>`,cols:2,opts:shuffle([{html:ARX(h[0],'#333',1),ok:1},...pool.map(x=>({html:ARX(x,'#333',1)}))])}})},
- {id:'kuisNama',cat:'game',isNew:1,title:'Kuis Nama Huruf',how:'Lihat huruf hijaiyah, lalu pilih namanya.',prev:()=>`<span class="ar">ت؟</span>`,quiz:()=>pick(H,8).map(h=>{const g=GROUPS.find(x=>x.includes(h[0]))||'';const sim=[...g].filter(x=>x!==h[0]).map(x=>H[HI[x]][1]);const pool=[...new Set(sim.concat(pick(H.map(x=>x[1]).filter(x=>x!==h[1]),4)))].slice(0,3);return{prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:26cqw;line-height:1.3')}<div class="q">Apa nama huruf ini?</div>`,cols:2,opts:shuffle([{html:TXT(h[1],'#333',1),ok:1},...pool.map(x=>({html:TXT(x,'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.9')}))}})},
- {id:'kuisTitik',cat:'game',isNew:1,title:'Kuis Titik',how:'Lihat hurufnya, lalu pilih jumlah titiknya.',prev:()=>`<span class="ar">ث؟</span>`,quiz:()=>pick(H,8).map(h=>({prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:26cqw;line-height:1.3')}<div class="q">Berapa jumlah titiknya?</div>`,cols:4,opts:[0,1,2,3].map(k=>({html:TXT(k===0?'0':k,'#333',1),ok:k===h[2]?1:0}))}))},
- {id:'kuisHarakat',cat:'game',isNew:1,title:'Kuis Harakat',how:'Baca bunyinya, lalu pilih huruf berharakat yang sesuai.',prev:()=>`<span class="t">bi?</span>`,quiz:()=>Array.from({length:8},()=>{const [c,l]=SYL[Math.random()*6|0],k=Math.random()*3|0;return{prompt:`<div class="t" style="--fs:1;font-size:22cqw;color:var(--accent-d)">${l+HK[k][3]}</div><div class="q">Mana tulisan yang berbunyi ini?</div>`,cols:3,opts:shuffle(HK.map(([n,d,h,v,col],j)=>({html:ARX(c+h,col,1),ok:j===k?1:0})))}})},
- {id:'cari',cat:'game',isNew:1,title:'Cari Huruf',how:'Ketuk semua huruf yang sama dengan contoh. Awas, bentuknya mirip!',prev:()=>`<span class="ar">ب ت</span>`,hunt:()=>pick(H.filter(h=>(GROUPS.find(x=>x.includes(h[0]))||'').length>1),4).map(h=>{const g=[...(GROUPS.find(x=>x.includes(h[0]))||'')].filter(x=>x!==h[0]);const pool=g.concat(pick(H.map(x=>x[0]).filter(x=>x!==h[0]&&!g.includes(x)),3));return{prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:20cqw;line-height:1.3;text-align:center;display:block')}<div class="q" style="text-align:center">Temukan semua huruf <b>${h[1]}</b></div>`,cells:shuffle([...Array(4).fill({html:ARX(h[0],'#333',1),ok:1}),...Array.from({length:8},(_,i)=>({html:ARX(pool[i%pool.length],'#333',1)}))])}})},
+ {id:'kuisHuruf',cat:'game',isNew:1,title:'Kuis Huruf',how:'Baca nama huruf, lalu pilih huruf hijaiyah yang benar.',prev:()=>`<span class="t">Ba'?</span>`,quiz:()=>pick(H,8).map(h=>{const g=GROUPS.find(x=>x.includes(h[0]))||'';const pool=shuffle([...g].filter(x=>x!==h[0]).concat(pick(H.map(x=>x[0]).filter(x=>x!==h[0]),4))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);return{prompt:`<div class="q" style="font-size:max(20px,calc(var(--u)*5))">Mana huruf <b style="color:#0B7A5C">${h[1]}</b>?</div>`,cols:2,opts:shuffle([{html:ARX(h[0],'#333',1),ok:1},...pool.map(x=>({html:ARX(x,'#333',1)}))])}})},
+ {id:'kuisNama',cat:'game',isNew:1,title:'Kuis Nama Huruf',how:'Lihat huruf hijaiyah, lalu pilih namanya.',prev:()=>`<span class="ar">ت؟</span>`,quiz:()=>pick(H,8).map(h=>{const g=GROUPS.find(x=>x.includes(h[0]))||'';const sim=[...g].filter(x=>x!==h[0]).map(x=>H[HI[x]][1]);const pool=[...new Set(sim.concat(pick(H.map(x=>x[1]).filter(x=>x!==h[1]),4)))].slice(0,3);return{prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:calc(var(--u)*26);line-height:1.3')}<div class="q">Apa nama huruf ini?</div>`,cols:2,opts:shuffle([{html:TXT(h[1],'#333',1),ok:1},...pool.map(x=>({html:TXT(x,'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.9')}))}})},
+ {id:'kuisTitik',cat:'game',isNew:1,title:'Kuis Titik',how:'Lihat hurufnya, lalu pilih jumlah titiknya.',prev:()=>`<span class="ar">ث؟</span>`,quiz:()=>pick(H,8).map(h=>({prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:calc(var(--u)*26);line-height:1.3')}<div class="q">Berapa jumlah titiknya?</div>`,cols:4,opts:[0,1,2,3].map(k=>({html:TXT(k===0?'0':k,'#333',1),ok:k===h[2]?1:0}))}))},
+ {id:'kuisHarakat',cat:'game',isNew:1,title:'Kuis Harakat',how:'Baca bunyinya, lalu pilih huruf berharakat yang sesuai.',prev:()=>`<span class="t">bi?</span>`,quiz:()=>Array.from({length:8},()=>{const [c,l]=SYL[Math.random()*6|0],k=Math.random()*3|0;return{prompt:`<div class="t" style="--fs:1;font-size:calc(var(--u)*22);color:var(--accent-d)">${l+HK[k][3]}</div><div class="q">Mana tulisan yang berbunyi ini?</div>`,cols:3,opts:shuffle(HK.map(([n,d,h,v,col],j)=>({html:ARX(c+h,col,1),ok:j===k?1:0})))}})},
+ {id:'cari',cat:'game',isNew:1,title:'Cari Huruf',how:'Ketuk semua huruf yang sama dengan contoh. Awas, bentuknya mirip!',prev:()=>`<span class="ar">ب ت</span>`,hunt:()=>pick(H.filter(h=>(GROUPS.find(x=>x.includes(h[0]))||'').length>1),4).map(h=>{const g=[...(GROUPS.find(x=>x.includes(h[0]))||'')].filter(x=>x!==h[0]);const pool=g.concat(pick(H.map(x=>x[0]).filter(x=>x!==h[0]&&!g.includes(x)),3));return{prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:calc(var(--u)*20);line-height:1.3;text-align:center;display:block')}<div class="q" style="text-align:center">Temukan semua huruf <b>${h[1]}</b></div>`,cells:shuffle([...Array(4).fill({html:ARX(h[0],'#333',1),ok:1}),...Array.from({length:8},(_,i)=>({html:ARX(pool[i%pool.length],'#333',1)}))])}})},
 ];
 function cocokAct(id,title,lo,hi){return{id,cat:'huruf',title,how:'Tarik kartu huruf ke kotak yang berisi huruf abu-abu yang sama.',prev:()=>H.slice(lo,lo+3).map((h,i)=>`<span class="ar" style="color:${hcol(lo+i)}">${h[0]}</span>`).join(''),build(){
   const L=H.slice(lo,hi);
-  return{cell:15,board:GRID(5,L.map(h=>CELL(S('h'+h[0],1,1,ARX(h[0],'#D3D9DF',.62)),h[1])),'2.4cqw 2cqw'),pieces:shuffle(L.map((h,i)=>P('h'+h[0],ARX(h[0],hcol(lo+i),.62),1,1)))}}}}
+  return{cell:15,board:GRID(5,L.map(h=>CELL(S('h'+h[0],1,1,ARX(h[0],'#D3D9DF',.62)),h[1])),'calc(var(--u)*2.4) calc(var(--u)*2)'),pieces:shuffle(L.map((h,i)=>P('h'+h[0],ARX(h[0],hcol(lo+i),.62),1,1)))}}}}
 function bunyiAct(id,title,L){return{id,cat:'huruf',title,how:'Baca bunyinya, lalu tarik kartu huruf berharakat yang sesuai.',prev:()=>L.slice(0,2).map(l=>`<span class="ar" style="color:#E53935">${l[0]+FA}</span>`).join(''),build(){
   const cells=[],pcs=[];
-  L.forEach(([ch,lat])=>HK.forEach(([n,d,h,v,c])=>{cells.push(`<div class="cell" style="background:#fff;border-radius:2.5cqw;padding:1.4cqw;width:100%"><div class="t" style="--fs:.62;color:#777">${lat+v}</div>${S('b'+ch+v,2.3,1.1)}</div>`);pcs.push(P('b'+ch+v,ARX(ch+h,c,.72),2.2,1.1))}));
-  return{cell:11,board:GRID(3,cells,'2cqw'),pieces:shuffle(pcs)}}}}
+  L.forEach(([ch,lat])=>HK.forEach(([n,d,h,v,c])=>{cells.push(`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*1.4);width:100%"><div class="t" style="--fs:.62;color:#777">${lat+v}</div>${S('b'+ch+v,2.3,1.1)}</div>`);pcs.push(P('b'+ch+v,ARX(ch+h,c,.72),2.2,1.1))}));
+  return{cell:11,board:GRID(3,cells,'calc(var(--u)*2)'),pieces:shuffle(pcs)}}}}
 /* ===== Buku 3: Belajar Membaca ===== */
 window.sayIt=t=>{try{unlockAudio()}catch(e){}speak(t)};
 const WD=['apel','bola','rumah','ikan','bunga','pohon','matahari','awan','hujan','bintang','hati'];
 const spk=t=>`<button type="button" class="spk" aria-label="Dengarkan" onclick="sayIt('${t}')">&#128266; Dengarkan</button>`;
-const bigT=(t,fs=16)=>`<div class="t" style="--fs:1;font-size:${fs}cqw;color:var(--accent-d);text-align:center;line-height:1.1">${t}</div>`;
-const icoBox=(n,s=20)=>`<div style="width:${s}cqw;height:${s}cqw;margin:0 auto">${icon(n)}</div>`;
+const bigT=(t,fs=16)=>`<div class="t" style="--fs:1;font-size:calc(var(--u)*${fs});color:var(--accent-d);text-align:center;line-height:1.1">${t}</div>`;
+const icoBox=(n,s=20)=>`<div style="width:calc(var(--u)*${s});height:calc(var(--u)*${s});margin:0 auto">${icon(n)}</div>`;
 const CONS=[...'bdghjklmnprstw'],VOK=[...'aiueo'];
-function gabungAct(id,title,words){return{id,cat:'huruf',title,how:'Lihat gambarnya, lalu tarik dua suku kata menjadi nama gambar itu.',prev:()=>icon(words[0][2])+`<span class="t" style="font-size:28px">${words[0][0]}-${words[0][1]}</span>`,build(){
-  const rows=words.map(([a,b,ic])=>`<div class="crow" style="gap:2.4cqw"><div style="width:15cqw;height:15cqw;flex:none">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${S('y'+a,2,1.1)}${S('y'+b,2,1.1)}</div></div>`).join('');
+function gabungAct(id,title,words){return{id,cat:'huruf',title,how:'Lihat gambarnya, lalu tarik dua suku kata menjadi nama gambar itu.',prev:()=>icon(words[0][2])+`<span class="t sm">${words[0][0]}-${words[0][1]}</span>`,build(){
+  const rows=words.map(([a,b,ic])=>`<div class="crow" style="gap:calc(var(--u)*2.4)"><div style="width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${S('y'+a,2,1.1)}${S('y'+b,2,1.1)}</div></div>`).join('');
   const L=words.flatMap(([a,b])=>[a,b]);
   return{cell:11,board:`<div class="pwrap">${rows}</div>`,pieces:shuffle(L.map(s=>P('y'+s,TXT(s,PAL[s.charCodeAt(0)%7],.7),2,1.1,{say:s})))}}}}
 const KAL1=[['Ibu memasak nasi.','Siapa yang memasak nasi?','Ibu',['Ayah','Adik']],['Adik minum susu.','Adik minum apa?','susu',['air','teh']],['Ani bermain bola.','Ani bermain apa?','bola',['boneka','layangan']],['Budi makan apel.','Budi makan apa?','apel',['roti','nasi']],['Kakak memakai topi.','Siapa yang memakai topi?','Kakak',['Ibu','Adik']],['Ayah membaca buku.','Ayah membaca apa?','buku',['koran','surat']]];
 const KAL2=[['Kucing tidur di kasur.','Di mana kucing tidur?','di kasur',['di meja','di kursi']],['Burung terbang di langit.','Burung terbang di mana?','di langit',['di laut','di kebun']],['Ikan berenang di kolam.','Ikan berenang di mana?','di kolam',['di kebun','di kamar']],['Nenek menanam bunga.','Nenek menanam apa?','bunga',['padi','sayur']],['Ibu pergi ke pasar.','Ibu pergi ke mana?','ke pasar',['ke sekolah','ke kebun']],['Rina mencuci tangan.','Apa yang dicuci Rina?','tangan',['baju','piring']]];
-const kalAct=(id,title,bank)=>({id,cat:'huruf',title,how:'Baca kalimatnya pelan-pelan, lalu jawab pertanyaannya. Ketuk Dengarkan jika perlu.',prev:()=>`<span class="t" style="font-size:24px">Ibu masak</span>`,quiz:()=>shuffle(bank).map(([s,q,a,w])=>({prompt:`${bigT(s,7)}<div style="text-align:center;margin:2cqw 0">${spk(s)}</div><div class="q">${q}</div>`,cols:3,opts:shuffle([{html:TXT(a,'#333',.9).replace('--fs:.9','--fs:.55'),ok:1},...w.map(x=>({html:TXT(x,'#333',.9).replace('--fs:.9','--fs:.55')}))])}))});
+const kalAct=(id,title,bank)=>({id,cat:'huruf',title,how:'Baca kalimatnya pelan-pelan, lalu jawab pertanyaannya. Ketuk Dengarkan jika perlu.',prev:()=>`<span class="t sm">Ibu masak</span>`,quiz:()=>shuffle(bank).map(([s,q,a,w])=>({prompt:`${bigT(s,7)}<div style="text-align:center;margin:calc(var(--u)*2) 0">${spk(s)}</div><div class="q">${q}</div>`,cols:[a,...w].some(x=>x.length>6)?1:3,opts:shuffle([{html:TXT(a,'#333',.9).replace('--fs:.9','--fs:.55'),ok:1},...w.map(x=>({html:TXT(x,'#333',.9).replace('--fs:.9','--fs:.55')}))])}))});
 const BACA=[
  {id:'hurufAwal',cat:'huruf',title:'Huruf Pertama',how:'Lihat gambarnya, lalu pilih huruf pertama dari namanya.',prev:()=>icon('apel')+`<span class="t">a</span>`,quiz:()=>pick(WD,8).map(w=>{const ls=pick(CONS.concat(VOK).filter(x=>x!==w[0]),3);return{say:w+'. Huruf pertamanya apa?',prompt:`${icoBox(w,22)}<div class="q">Huruf pertama dari kata ini?</div>`,cols:4,opts:shuffle([{html:TXT(w[0],'#333',1),ok:1},...ls.map(x=>({html:TXT(x,'#333',1)}))])}})},
- {id:'vokal',cat:'mengenal',title:'Vokal & Konsonan',how:'Huruf vokal ada lima: a, i, u, e, o. Pilih huruf yang diminta.',prev:()=>`<span class="t" style="font-size:26px">a i u e o</span>`,quiz:()=>Array.from({length:8},(_,k)=>{const v=k%2===0;const ok=v?pick(VOK,1)[0]:pick(CONS,1)[0];const w=pick(v?CONS:VOK,2);return{say:v?'Mana huruf vokal?':'Mana huruf konsonan?',prompt:`<div class="q" style="font-size:max(22px,6cqw)">${v?'Mana huruf <b style="color:#E53935">vokal</b>?':'Mana huruf <b style="color:#1E88E5">konsonan</b>?'}</div><div class="q" style="font-size:max(14px,3.4cqw);opacity:.75">Vokal: a, i, u, e, o</div>`,cols:3,opts:shuffle([{html:TXT(ok,'#333',1),ok:1},...w.map(x=>({html:TXT(x,'#333',1)}))])}})},
- {id:'suku1',cat:'huruf',title:'Dengar Suku Kata',how:'Dengarkan bunyinya, lalu pilih tulisan suku kata yang benar.',prev:()=>`<span class="t">ba bi</span>`,quiz:()=>Array.from({length:8},()=>{const c=pick(CONS,1)[0],v=pick(VOK,1)[0],s=c+v;const o=[s,c+pick(VOK.filter(x=>x!==v),1)[0],pick(CONS.filter(x=>x!==c),1)[0]+v];return{say:s,prompt:`<div style="text-align:center;margin:6cqw 0 3cqw">${spk(s)}</div><div class="q">Dengarkan, lalu pilih tulisannya.</div>`,cols:3,opts:shuffle(o.map((x,i)=>({html:TXT(x,'#333',1),ok:i===0?1:0})))}})},
+ {id:'vokal',cat:'mengenal',title:'Vokal & Konsonan',how:'Huruf vokal ada lima: a, i, u, e, o. Pilih huruf yang diminta.',prev:()=>`<span class="t sm">a i u e o</span>`,quiz:()=>Array.from({length:8},(_,k)=>{const v=k%2===0;const ok=v?pick(VOK,1)[0]:pick(CONS,1)[0];const w=pick(v?CONS:VOK,2);return{say:v?'Mana huruf vokal?':'Mana huruf konsonan?',prompt:`<div class="q" style="font-size:max(22px,calc(var(--u)*6))">${v?'Mana huruf <b style="color:#E53935">vokal</b>?':'Mana huruf <b style="color:#1E88E5">konsonan</b>?'}</div><div class="q" style="font-size:max(14px,calc(var(--u)*3.4));opacity:.75">Vokal: a, i, u, e, o</div>`,cols:3,opts:shuffle([{html:TXT(ok,'#333',1),ok:1},...w.map(x=>({html:TXT(x,'#333',1)}))])}})},
+ {id:'suku1',cat:'huruf',title:'Dengar Suku Kata',how:'Dengarkan bunyinya, lalu pilih tulisan suku kata yang benar.',prev:()=>`<span class="t">ba bi</span>`,quiz:()=>Array.from({length:8},()=>{const c=pick(CONS,1)[0],v=pick(VOK,1)[0],s=c+v;const o=[s,c+pick(VOK.filter(x=>x!==v),1)[0],pick(CONS.filter(x=>x!==c),1)[0]+v];return{say:s,prompt:`<div style="text-align:center;margin:calc(var(--u)*6) 0 calc(var(--u)*3)">${spk(s)}</div><div class="q">Dengarkan, lalu pilih tulisannya.</div>`,cols:3,opts:shuffle(o.map((x,i)=>({html:TXT(x,'#333',1),ok:i===0?1:0})))}})},
  gabungAct('gabung1','Gabung Suku Kata 1',[['bo','la','bola'],['ru','mah','rumah'],['po','hon','pohon']]),
  gabungAct('gabung2','Gabung Suku Kata 2',[['i','kan','ikan'],['hu','jan','hujan'],['ha','ti','hati']]),
  gabungAct('gabung3','Gabung Suku Kata 3',[['a','pel','apel'],['bu','nga','bunga'],['bin','tang','bintang']]),
  {id:'lengkapi',cat:'logika',title:'Lengkapi Kata',how:'Satu huruf hilang. Pilih huruf yang tepat agar nama gambar lengkap.',prev:()=>`<span class="t" style="--fs:.45">a_el</span>`,quiz:()=>pick(WD,8).map(w=>{const k=1+(Math.random()*(w.length-1)|0),ch=w[k];const ls=pick([...'abcdefghijklmnoprstuwy'].filter(x=>x!==ch),3);return{say:w,prompt:`${icoBox(w,18)}${bigT(w.slice(0,k)+'<span style="color:#E53935">_</span>'+w.slice(k+1),13)}<div class="q">Huruf apa yang hilang?</div>`,cols:4,opts:shuffle([{html:TXT(ch,'#333',1),ok:1},...ls.map(x=>({html:TXT(x,'#333',1)}))])}})},
- {id:'kataGambar',cat:'huruf',title:'Baca Kata, Pilih Gambar',how:'Baca katanya, lalu pilih gambar yang sesuai.',prev:()=>`<span class="t" style="--fs:.4">bola</span>`,quiz:()=>pick(WD,8).map(w=>{const o=pick(WD.filter(x=>x!==w),2);return{prompt:`${bigT(w,w.length>6?13:17)}<div class="q">Mana gambarnya?</div>`,cols:3,opts:shuffle([w,...o].map((x,i)=>({html:`<div style="width:16cqw;height:16cqw;margin:0 auto">${icon(x)}</div>`,ok:i===0?1:0})))}})},
- {id:'dengarKata',cat:'huruf',title:'Dengar & Pilih Kata',how:'Dengarkan kata yang diucapkan, lalu pilih tulisannya.',prev:()=>`<span class="t" style="--fs:.4">buku</span>`,quiz:()=>{const WT=['buku','ibu','bapak','kaki','susu','kuda','sapi','topi','nasi','roti','mata','baju','sapu','meja','mama','kopi','babi','bebek','tahu','jari'];return pick(WT,8).map(w=>{const o=pick(WT.filter(x=>x!==w),2);return{say:w,prompt:`<div style="text-align:center;margin:6cqw 0 3cqw">${spk(w)}</div><div class="q">Dengarkan, lalu pilih kata yang benar.</div>`,cols:3,opts:shuffle([w,...o].map((x,i)=>({html:TXT(x,'#333',.9).replace('--fs:.9','--fs:.6'),ok:i===0?1:0})))}})}},
+ {id:'kataGambar',cat:'huruf',title:'Baca Kata, Pilih Gambar',how:'Baca katanya, lalu pilih gambar yang sesuai.',prev:()=>`<span class="t" style="--fs:.4">bola</span>`,quiz:()=>pick(WD,8).map(w=>{const o=pick(WD.filter(x=>x!==w),2);return{prompt:`${bigT(w,w.length>6?13:17)}<div class="q">Mana gambarnya?</div>`,cols:3,opts:shuffle([w,...o].map((x,i)=>({html:`<div style="width:calc(var(--u)*16);height:calc(var(--u)*16);margin:0 auto">${icon(x)}</div>`,ok:i===0?1:0})))}})},
+ {id:'dengarKata',cat:'huruf',title:'Dengar & Pilih Kata',how:'Dengarkan kata yang diucapkan, lalu pilih tulisannya.',prev:()=>`<span class="t" style="--fs:.4">buku</span>`,quiz:()=>{const WT=['buku','ibu','bapak','kaki','susu','kuda','sapi','topi','nasi','roti','mata','baju','sapu','meja','mama','kopi','babi','bebek','tahu','jari'];return pick(WT,8).map(w=>{const o=pick(WT.filter(x=>x!==w),2);return{say:w,prompt:`<div style="text-align:center;margin:calc(var(--u)*6) 0 calc(var(--u)*3)">${spk(w)}</div><div class="q">Dengarkan, lalu pilih kata yang benar.</div>`,cols:3,opts:shuffle([w,...o].map((x,i)=>({html:TXT(x,'#333',.9).replace('--fs:.9','--fs:.6'),ok:i===0?1:0})))}})}},
  kalAct('kalimat1','Baca Kalimat 1',KAL1),
  kalAct('kalimat2','Baca Kalimat 2',KAL2),
- {id:'memory1',cat:'game',isNew:1,title:'Pasangan Gambar & Kata',how:'Pasangkan kartu gambar dengan kartu tulisan namanya.',prev:()=>icon('bola')+`<span class="t" style="font-size:28px">bola</span>`,memory:()=>pick(WD,6).map(w=>({a:icon(w),b:`<span class="t" style="color:#1763B8;font-size:${w.length>6?3.8:w.length>4?5.2:6.5}cqw">${w}</span>`}))},
+ {id:'memory1',cat:'game',isNew:1,title:'Pasangan Gambar & Kata',how:'Pasangkan kartu gambar dengan kartu tulisan namanya.',prev:()=>icon('bola')+`<span class="t sm">bola</span>`,memory:()=>pick(WD,6).map(w=>({a:icon(w),b:`<span class="t" style="color:#1763B8;font-size:calc(var(--u)*${w.length>6?3.8:w.length>4?5.2:6.5})">${w}</span>`}))},
  {id:'memory2',cat:'game',isNew:1,title:'Pasangan Suku Kata',how:'Pasangkan kartu huruf (misalnya b + a) dengan suku katanya (ba).',prev:()=>`<span class="t" style="--fs:.45">b+a</span>`,memory:()=>pick(CONS.flatMap(c=>VOK.map(v=>[c,v])),6).map(([c,v],i)=>({a:TXT(c+' + '+v,PAL[i%7],.62),b:TXT(c+v,PAL[i%7],1)}))},
  {id:'cariSuku',cat:'game',isNew:1,title:'Cari Suku Kata',how:'Ketuk semua suku kata yang sama dengan contoh. Awas, bentuknya mirip!',prev:()=>`<span class="t">ba da</span>`,hunt:()=>pick([['ba','da pa bu bi'],['da','ba pa du di'],['pa','ba da pu pi'],['bi','di pi ba bu'],['ma','na ta mu mi'],['ka','ga ta ku ki']],4).map(([t,s])=>{const d=s.split(' ');return{prompt:`${bigT(t,16)}<div class="q" style="text-align:center">Temukan semua suku kata <b>${t}</b></div>`,cells:shuffle([...Array(4).fill({html:TXT(t,'#333',1),ok:1}),...Array.from({length:8},()=>({html:TXT(d[Math.random()*d.length|0],'#333',1)}))])}})}
 ];
 const BOOKS={
- idn:{name:'Busy Book',sub:'Indonesia · usia 2–5',acts:IDN,color:'#3B9BFF'},
- hij:{name:'Hijaiyah',sub:'28 huruf · usia 3–7',acts:HIJ,color:'#1DB88E'},
- baca:{name:'Membaca',sub:'Suku kata & kata · usia 4–7',acts:BACA,color:'#F06292'}
+ idn:{name:'Busy Book',sub:'Indonesia',acts:IDN,color:'#3B9BFF'},
+ hij:{name:'Hijaiyah',sub:'28 huruf',acts:HIJ,color:'#1DB88E'},
+ baca:{name:'Membaca',sub:'Suku kata',acts:BACA,color:'#F06292'}
 };
 const ALL=[];Object.entries(BOOKS).forEach(([b,B])=>B.acts.forEach(a=>{a.book=b;a.key=b+'-'+a.id;ALL.push(a)}));
 const byKey=k=>ALL.find(a=>a.key===k);
@@ -708,7 +726,7 @@ if(GATE&&LIC){verifyCode(LIC).then(j=>{if(j&&j.ok===false){LIC='';try{localStora
 let mistakes=0,sel=null,ctl={};
 function mountMatch(root,def,api){
   const b=def.build();mistakes=0;sel=null;
-  root.innerHTML=`<div class="stage" style="--cell0:${b.cell}cqw;--cell:var(--cell0)"><div class="board">${b.board}</div><div class="tray"><div class="tlabel">Kartu</div><div class="pieces"></div></div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell0:calc(var(--u)*${b.cell});--cell:var(--cell0)"><div class="board">${b.board}</div><div class="tray"><div class="tlabel">Kartu</div><div class="pieces"></div></div></div>`;
   const pcs=$('.pieces',root),slots=$$('.slot',root),els=[];
   b.pieces.forEach(p=>{const e=el(`<div class="piece" tabindex="0" data-key="${p.key}" ${p.opt?'data-opt="1"':''} data-say="${p.say||''}" style="--w:${p.w};--h:${p.h};${p.round?'border-radius:50%;':''}">${p.html}</div>`);pcs.appendChild(e);els.push(e);bind(e)});
   const need=els.filter(e=>!e.dataset.opt).length;
@@ -743,7 +761,7 @@ function mountMatch(root,def,api){
 
 function mountQuiz(root,api,def){
   const Q=def.quiz();let i=0,wrong=0,locked=false;mistakes=0;
-  root.innerHTML=`<div class="stage" style="--cell:20cqw"><div class="board"><div class="qcount"></div><div class="qprompt" id="qp"></div><div class="qopts" id="qo"></div></div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*20)"><div class="board"><div class="qcount"></div><div class="qprompt" id="qp"></div><div class="qopts" id="qo"></div></div></div>`;
   function show(){locked=false;const q=Q[i];$('#qp',root).innerHTML=q.prompt;const o=$('#qo',root);o.style.gridTemplateColumns=`repeat(${q.cols||2},minmax(0,1fr))`;
     o.innerHTML=q.opts.map(x=>`<button class="opt" ${x.ok?'data-ok="1"':''}>${x.html}</button>`).join('');$('.qcount',root).textContent=`Soal ${i+1} dari ${Q.length}`;api.progress(i,Q.length);
     $$('.opt',o).forEach(b=>b.onclick=()=>choose(b));if(q.say)say(q.say)}
@@ -753,7 +771,7 @@ function mountQuiz(root,api,def){
 }
 function mountHunt(root,api,def){
   const R=def.hunt();let r=0,wrong=0,found=0,need=0;
-  root.innerHTML=`<div class="stage" style="--cell:20cqw"><div class="board"><div class="qcount"></div><div class="qprompt" id="hp" style="min-height:0"></div><div class="hgrid" id="hg"></div></div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*20)"><div class="board"><div class="qcount"></div><div class="qprompt" id="hp" style="min-height:0"></div><div class="hgrid" id="hg"></div></div></div>`;
   function show(){const rd=R[r];$('#hp',root).innerHTML=rd.prompt;const g=$('#hg',root);g.innerHTML=rd.cells.map(c=>`<button class="hcell" ${c.ok?'data-ok="1"':''}>${c.html}</button>`).join('');found=0;need=rd.cells.filter(c=>c.ok).length;$('.qcount',root).textContent=`Ronde ${r+1} dari ${R.length}`;api.progress(r,R.length);
     $$('.hcell',g).forEach(b=>b.onclick=()=>tap(b))}
   function tap(b){if(b.classList.contains('found'))return;if(b.dataset.ok){b.classList.add('found');sOk();if(++found>=need){api.progress(r+1,R.length);setTimeout(()=>{if(++r>=R.length)api.finish(wrong);else show()},700)}}else{wrong++;sBad();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400)}}
@@ -762,7 +780,7 @@ function mountHunt(root,api,def){
 }
 function mountMemory(root,api,def){
   const pairs=def.memory();const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,html:p.a},{id:i,html:p.b}]));let open=[],matched=0,mism=0,lock=false;
-  root.innerHTML=`<div class="stage" style="--cell:18cqw"><div class="board"><div class="qcount" id="mc"></div><div class="mgrid">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" data-id="${c.id}" aria-label="Kartu ${k+1}"><span class="mf"><b>?</b></span><span class="mb">${c.html}</span></button>`).join('')}</div></div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*18)"><div class="board"><div class="qcount" id="mc"></div><div class="mgrid">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" data-id="${c.id}" aria-label="Kartu ${k+1}"><span class="mf"><b>?</b></span><span class="mb">${c.html}</span></button>`).join('')}</div></div></div>`;
   const info=()=>$('#mc',root).textContent=`Pasangan ditemukan: ${matched} dari ${pairs.length}`;info();api.progress(0,pairs.length);
   $$('.mcard',root).forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('up')||c.classList.contains('ok'))return;c.classList.add('up');open.push(c);
     if(open.length===2){const[a,b]=open;open=[];if(a.dataset.id===b.dataset.id){a.classList.add('ok');b.classList.add('ok');a.classList.remove('up');b.classList.remove('up');matched++;sOk();info();api.progress(matched,pairs.length);if(matched===pairs.length)setTimeout(()=>api.finish(Math.max(0,mism-3)),600)}
@@ -787,7 +805,7 @@ function tracer(wrap,o){
   function chk(){const f=pts.length?n/pts.length:0;o.progress&&o.progress(Math.min(1,f/o.need));if(!done&&f>=o.need){done=true;o.done()}}
   return{reset(){ctx.clearRect(0,0,W,Hh);layout()}};
 }
-const meter=()=>`<div class="pbar" style="margin:2.5cqw 0 0"><i id="tm"></i></div>`;
+const meter=()=>`<div class="pbar" style="margin:calc(var(--u)*2.5) 0 0"><i id="tm"></i></div>`;
 const setM=(root,f)=>{const i=$('#tm',root);if(i)i.style.width=Math.round(f*100)+'%'};
 
 /* garis */
@@ -832,9 +850,9 @@ function mountMaze(root,api){
 /* kenal */
 function mountKenal(root,api){
   const seen=new Set();let cur=null;
-  root.innerHTML=`<div class="stage" style="--cell:14cqw"><div class="board"><div class="bigcard" id="bc"></div>${GRID(4,H.map((h,i)=>`<button class="kcard" data-i="${i}" aria-label="${h[1]}">${ARX(h[0],hcol(i),.62)}</button>`),'2cqw')}<p class="lbl" style="margin-top:2.5cqw;font-size:2.8cqw;color:#777" id="ct"></p></div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*14)"><div class="board"><div class="bigcard" id="bc"></div>${GRID(4,H.map((h,i)=>`<button class="kcard" data-i="${i}" aria-label="${h[1]}">${ARX(h[0],hcol(i),.62)}</button>`),'calc(var(--u)*2)')}<p class="lbl" style="margin-top:calc(var(--u)*2.5);font-size:calc(var(--u)*2.8);color:#777" id="ct"></p></div></div>`;
   function show(i){cur=i;seen.add(i);const h=H[i];
-    $('#bc',root).innerHTML=`${ARX(h[0],'#0B7A5C',1,'font-size:24cqw')}<div><div class="nm">${i+1}. ${h[1]}</div><div class="info">${h[2]?`Titik: ${h[2]} di ${h[3]}.`:'Tanpa titik.'}<br>${NONCONN.includes(h[0])?'Tidak bisa disambung ke huruf sesudahnya.':'Bisa disambung ke huruf sesudahnya.'}</div></div>`;
+    $('#bc',root).innerHTML=`${ARX(h[0],'#0B7A5C',1)}<div><div class="nm">${i+1}. ${h[1]}</div><div class="info">${h[2]?`Titik: ${h[2]} di ${h[3]}.`:'Tanpa titik.'}<br>${NONCONN.includes(h[0])?'Tidak bisa disambung ke huruf sesudahnya.':'Bisa disambung ke huruf sesudahnya.'}</div></div>`;
     $$('.kcard',root).forEach(c=>{const k=+c.dataset.i;c.classList.toggle('seen',seen.has(k));c.classList.toggle('on',k===cur)});
     $('#ct',root).textContent=`${seen.size} dari 28 huruf sudah dilihat`;api.progress(seen.size,28);sOk();
     if(seen.size===28)setTimeout(()=>api.finish(0),500)}
@@ -844,7 +862,7 @@ function mountKenal(root,api){
 function mountWarnai(root,api){
   const L=["ب","ت","ث","ج","ح","خ","ذ","ش","ق","ن","ي","ا"],C=[['Tanpa titik','#FDD835'],['1 titik','#E53935'],['2 titik','#1E88E5'],['3 titik','#43A047']];
   let pk=-1,left=L.length;mistakes=0;
-  root.innerHTML=`<div class="stage" style="--cell:14cqw"><div class="board"><div class="pal">${C.map((c,i)=>`<button data-c="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>${GRID(3,L.map(ch=>`<button class="paint" data-ch="${ch}">${ARX(ch,'#fff',1.05)}</button>`),'2cqw')}</div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*14)"><div class="board"><div class="pal">${C.map((c,i)=>`<button data-c="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>${GRID(3,L.map(ch=>`<button class="paint" data-ch="${ch}">${ARX(ch,'#fff',1.05)}</button>`),'calc(var(--u)*2)')}</div></div>`;
   $$('.pal button',root).forEach(b=>b.onclick=()=>{pk=+b.dataset.c;$$('.pal button',root).forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $$('.paint',root).forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;if(pk<0){toast('Pilih warna dulu');return}
     if(H[HI[b.dataset.ch]][2]===pk){b.classList.add('ok');$('.ar',b).style.color=C[pk][1];sOk();left--;api.progress(L.length-left,L.length);if(left===0)setTimeout(()=>api.finish(mistakes),500)}else{mistakes++;sBad();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}});
@@ -853,13 +871,13 @@ function mountWarnai(root,api){
 }
 /* harakat */
 function mountHarakat(root,api){
-  root.innerHTML=`<div class="stage"><div class="board"><div class="refgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${HK.map(([n,d,h,v,c])=>`<div class="hc" style="--c:${c}"><div class="nm">${n}</div>${ARX('ب'+h,c,1)}<p>${d}</p><div class="snd">"b${v}"</div></div>`).join('')}</div>${SYL.map(([ch,l])=>`<div class="sylrow">${HK.map(([n,d,h,v,c])=>`<div class="syl"><b>${l+v}</b>${ARX(ch+h,c,1)}</div>`).join('')}</div>`).join('')}<p class="lbl" style="margin-top:3cqw;font-size:2.4cqw;color:#777;line-height:1.5">Contoh lafal sebaiknya dibimbing guru ngaji atau audio. Huruf ts dan kh punya bunyi khusus.</p><button class="cta" id="ok">Sudah paham</button></div></div>`;
+  root.innerHTML=`<div class="stage"><div class="board"><div class="refgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${HK.map(([n,d,h,v,c])=>`<div class="hc" style="--c:${c}"><div class="nm">${n}</div>${ARX('ب'+h,c,1)}<p>${d}</p><div class="snd">"b${v}"</div></div>`).join('')}</div>${SYL.map(([ch,l])=>`<div class="sylrow">${HK.map(([n,d,h,v,c])=>`<div class="syl"><b>${l+v}</b>${ARX(ch+h,c,1)}</div>`).join('')}</div>`).join('')}<p class="lbl" style="margin-top:calc(var(--u)*3);font-size:calc(var(--u)*2.4);color:#777;line-height:1.5">Contoh lafal sebaiknya dibimbing guru ngaji atau audio. Huruf ts dan kh punya bunyi khusus.</p><button class="cta" id="ok">Sudah paham</button></div></div>`;
   $('#ok',root).onclick=()=>api.finish(0);
 }
 /* tebal */
 function mountTebal(root,api){
   const p=me();const set=new Set(p.tebal||[]);let i=0,tr;
-  root.innerHTML=`<div class="stage"><div class="board"><div class="tw" id="tw" style="aspect-ratio:1"></div>${meter()}<div class="nav2"><button class="btn" id="pv" aria-label="Sebelumnya">‹</button><div class="cnt" id="cn"></div><button class="btn" id="nx" aria-label="Berikutnya">›</button><button class="btn" id="cl">Hapus</button></div><div class="dotsr" id="pl"></div><p class="lbl" id="ct" style="margin-top:2cqw;font-size:2.6cqw;color:#777"></p></div></div>`;
+  root.innerHTML=`<div class="stage"><div class="board"><div class="tw" id="tw" style="aspect-ratio:1"></div>${meter()}<div class="nav2"><button class="btn" id="pv" aria-label="Sebelumnya">‹</button><div class="cnt" id="cn"></div><button class="btn" id="nx" aria-label="Berikutnya">›</button><button class="btn" id="cl">Hapus</button></div><div class="dotsr" id="pl"></div><p class="lbl" id="ct" style="margin-top:calc(var(--u)*2);font-size:calc(var(--u)*2.6);color:#777"></p></div></div>`;
   const ch=()=>H[i][0];
   function dots(){$('#pl',root).innerHTML=H.map((_,k)=>`<i class="${set.has(k)?'d':''} ${k===i?'c':''}"></i>`).join('');$('#ct',root).textContent=`${set.size} dari 28 huruf selesai`;$('#cn',root).textContent=`${i+1}. ${H[i][1]}`;api.progress(set.size,28)}
   const F='700 FSpx "Scheherazade New","Noto Naskh Arabic",serif';
@@ -936,7 +954,7 @@ function onboarding(first=true,done){
   if(first){document.body.classList.add('inact');$('#app').innerHTML=html;box=$('#app')}
   else{box=el(`<div class="sheetbg"><div class="sheet">${html}</div></div>`);document.body.appendChild(box)}
   $$('#avs button',box).forEach(b=>b.onclick=()=>{av=b.dataset.a;$$('#avs button',box).forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  $('#go',box).onclick=()=>{const n=($('#nm',box).value||'').trim()||'Teman';const p=newProfile(n,av);DB.profiles.push(p);DB.cur=p.id;save();if(!first)box.remove();document.body.classList.remove('inact');done?done():route()};
+  $('#go',box).onclick=()=>{const n=cleanName($('#nm',box).value)||'Teman';const p=newProfile(n,av);DB.profiles.push(p);DB.cur=p.id;save();if(!first)box.remove();document.body.classList.remove('inact');done?done():route()};
 }
 function profileSheet(){
   const b=el(`<div class="sheetbg"><div class="sheet"><h3>Siapa yang bermain?</h3>${DB.profiles.map(p=>`<div class="prwrap"><button class="prow" data-id="${p.id}" aria-current="${p.id===me().id}">${avatar(p,'av')}<div><b>${p.name}</b><small>${tot(p)} bintang</small></div></button><button class="pdel" data-d="${p.id}" aria-label="Hapus profil ${p.name}">${ui('trash')}</button></div>`).join('')}${DB.profiles.length<5?`<button class="btn2" id="add" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px">${ui('plus')}Tambah anak</button>`:''}</div></div>`);
@@ -1049,7 +1067,7 @@ function ortu(){
   $$('.acard').forEach(c=>c.onclick=()=>location.hash=c.dataset.k);
   $('#lk').onclick=()=>{parentOK=false;ortu()};
   const ak=$('#ak');if(ak)ak.onclick=()=>location.hash='akses';
-  $('#rn').onclick=()=>{const b=el(`<div class="sheetbg"><div class="sheet"><h3>Ubah nama</h3><input class="field" id="nm" maxlength="14" value="${p.name}"><button class="btn1" id="sv" style="width:100%;justify-content:center;margin-top:14px">Simpan</button></div></div>`);document.body.appendChild(b);b.onclick=e=>{if(e.target===b)b.remove()};$('#sv',b).onclick=()=>{p.name=($('#nm',b).value||'').trim()||p.name;save();b.remove();chrome();ortu()}};
+  $('#rn').onclick=()=>{const b=el(`<div class="sheetbg"><div class="sheet"><h3>Ubah nama</h3><input class="field" id="nm" maxlength="14" value="${p.name}"><button class="btn1" id="sv" style="width:100%;justify-content:center;margin-top:14px">Simpan</button></div></div>`);document.body.appendChild(b);b.onclick=e=>{if(e.target===b)b.remove()};$('#sv',b).onclick=()=>{p.name=cleanName($('#nm',b).value)||p.name;save();b.remove();chrome();ortu()}};
   $('#rs').onclick=()=>confirmBox(`Hapus semua progres ${p.name}? Tindakan ini tidak bisa dibatalkan.`,'Ya, reset',()=>{p.prog={};p.tebal=[];p.bonus=0;p.badges=[];p.dailyN=0;p.streak={last:'',n:0};p.daily={date:'',ids:[],done:[],paid:false};p.last='';save();chrome();ortu();toast('Progres direset')});
   const dl=$('#dl');if(dl)dl.onclick=()=>confirmBox(`Hapus profil ${p.name}?`,'Ya, hapus',()=>{DB.profiles=DB.profiles.filter(x=>x.id!==p.id);DB.cur=DB.profiles[0].id;save();chrome();ortu()});
 }
@@ -1097,7 +1115,7 @@ function paywall(a){
   tab='home';document.body.classList.add('inact');document.body.dataset.book='idn';
   const n=ALL.length;
   $('#app').innerHTML=`<div class="pw"><button class="ibtn" id="pb" aria-label="Kembali">${ui('back')}</button>${mascot('cheer')}<h1>Buka semua ${n} kegiatan</h1>${a?`<p class="pwa">“${a.title}” termasuk kegiatan berbayar.</p>`:''}
-  <ul class="pwl"><li>${n} kegiatan belajar: Busy Book Indonesia + Hijaiyah</li><li>Tantangan harian, stiker, dan lencana</li><li>Sekali bayar, akses selamanya di HP, tablet, dan laptop</li><li>Tanpa iklan, aman untuk anak</li></ul>
+  <ul class="pwl"><li>${n} kegiatan belajar: Busy Book Indonesia, Hijaiyah, dan Belajar Membaca</li><li>Tantangan harian, stiker, dan lencana</li><li>Sekali bayar, akses selamanya di HP, tablet, dan laptop</li><li>Tanpa iklan, aman untuk anak</li></ul>
   ${GATE.buy?`<a class="btn1 o pwb" id="buy" href="${GATE.buy}" target="_blank" rel="noopener">Beli akses${GATE.price?` · ${GATE.price}`:''}</a><div class="pwsep"><span>sudah punya kode?</span></div>`:'<div style="height:4px"></div>'}
   <label for="cd" class="sr">Kode akses</label><input class="field" id="cd" placeholder="IBU-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" style="text-align:center;letter-spacing:1px">
   <p class="pwe" id="pe" role="alert"></p>
