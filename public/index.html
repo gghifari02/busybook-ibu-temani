@@ -589,11 +589,11 @@ const IDN=[
  {id:'perasaan',cat:'mengenal',title:'Perasaanku',how:'Cocokkan kata dengan wajahnya. Lalu pilih wajah untuk perasaanmu hari ini.',prev:()=>icon('senang')+icon('sedih'),build(){
   const F=[['Senang','senang'],['Sedih','sedih'],['Marah','marah'],['Terkejut','kaget']];
   return{cell:10,board:GRID(4,F.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*1.6) calc(var(--u)*.6);width:100%"><div style="width:calc(var(--u)*18);height:calc(var(--u)*18)">${icon(i)}</div>${S('f'+w,2,.8)}</div>`),'calc(var(--u)*1.6)')+`<div class="panel"><div class="t" style="color:var(--accent-d)">Hari ini aku merasa…</div>${S('free',2.4,2.4)}</div>`,
-   pieces:shuffle([...F.map(([w])=>P('f'+w,TXT(w,'#B0245C',.3),2,.85,{say:w})),...F.map(([w,i])=>P('free',`<div class="pad" style="padding:6%">${icon(i)}</div>`,1.7,1.7,{opt:true}))])}}},
+   pieces:shuffle([...F.map(([w])=>P('f'+w,TXT(w,'#B0245C',.3),2,.85,{say:w})),...F.map(([w,i])=>P('free',`<div class="pad" style="padding:6%">${icon(i)}</div>`,1.7,1.7,{opt:true,say:'Aku merasa '+w.toLowerCase()}))])}}},
  {id:'cuaca',cat:'mengenal',title:'Cuaca Hari Ini',how:'Cocokkan kata dengan gambar cuaca, lalu pilih cuaca hari ini.',prev:()=>icon('matahari')+icon('hujan'),build(){
   const F=[['Cerah','matahari'],['Berawan','awan'],['Hujan','hujan']];
   return{cell:10,board:GRID(3,F.map(([w,i])=>`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*2);width:100%"><div style="width:calc(var(--u)*26);height:calc(var(--u)*26)">${icon(i)}</div>${S('c'+w,2.7,.9)}</div>`),'calc(var(--u)*2)')+`<div class="panel"><div class="t" style="color:var(--accent-d)">Cuaca hari ini…</div>${S('free',2.4,2.4)}</div>`,
-   pieces:shuffle([...F.map(([w])=>P('c'+w,TXT(w,'#1763B8',.34),2.7,.95,{say:w})),...F.map(([w,i])=>P('free',`<div class="pad" style="padding:6%">${icon(i)}</div>`,1.7,1.7,{opt:true}))])}}},
+   pieces:shuffle([...F.map(([w])=>P('c'+w,TXT(w,'#1763B8',.34),2.7,.95,{say:w})),...F.map(([w,i])=>P('free',`<div class="pad" style="padding:6%">${icon(i)}</div>`,1.7,1.7,{opt:true,say:'Hari ini '+w.toLowerCase()}))])}}},
  {id:'hari',cat:'mengenal',title:'Hari dalam Seminggu',how:'Susun nama hari dari nomor 1 sampai 7.',prev:()=>`<span class="t">Senin</span>`,build(){
   return{cell:10,board:`<div class="pwrap" style="gap:calc(var(--u)*1.4)">${DAYS.map((d,k)=>`<div class="drow"><i class="dot" style="background:${PAL[k]}">${k+1}</i>${S('d'+k,5.2,.9)}<small>${k<5?'hari sekolah/kerja':'hari libur'}</small></div>`).join('')}</div>`,
    pieces:shuffle(DAYS.map((d,k)=>P('d'+k,TXT(d,PALD[k],.4),3.4,.95,{say:d})))}}},
@@ -737,6 +737,7 @@ function mountMatch(root,def,api){
   prog();
   function slotAt(x,y){let best=null,bd=1e9;slots.forEach(s=>{const r=s.getBoundingClientRect(),m=12;if(x>=r.left-m&&x<=r.right+m&&y>=r.top-m&&y<=r.bottom+m){const d=Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2));if(d<bd){bd=d;best=s}}});return best}
   function place(p,s){
+    if(p.dataset.opt&&p.dataset.key&&s.dataset.key===p.dataset.key&&!room(s)){const old=s.querySelector('.piece.placed');if(old&&old!==p){old.classList.remove('placed','pre','sel');old.setAttribute('tabindex','0');pcs.appendChild(old);s.classList.remove('full')}}
     const good=p.dataset.key&&s.dataset.key===p.dataset.key&&room(s);p.classList.remove('sel');
     if(good){commit(p,s);sOk();if(p.dataset.say)say(p.dataset.say);{const wr=s.closest('[data-word]');if(wr&&[...wr.querySelectorAll('.slot')].every(x=>x.querySelector('.piece.placed')))setTimeout(()=>say(wr.dataset.word),700)}sel=null;prog();
       if(els.filter(e=>!e.dataset.opt).every(e=>e.classList.contains('placed')))setTimeout(()=>api.finish(mistakes),500)}
