@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
+html,body,button,a,.piece,.opt,.mcard,.hcell{touch-action:manipulation}
+
 /* Plan: warm paper, chunky rounded cards, one colour per category, mascot "Bintang".
    Shell: top bar + floating bottom nav (Beranda, Belajar, Hadiah, Orang Tua). Activity = focused stage (cqw units), nav hidden. Single light theme by choice. */
 :root{
@@ -73,7 +75,7 @@ h1,h2,h3{text-wrap:balance}
 .dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dtask{position:relative;border:2px solid var(--line);border-radius:16px;padding:8px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:800;font-size:12px;line-height:1.15;background:#fff}
 .dtask .pv{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
-.dtask .pv>*{max-width:100%;max-height:100%}
+.dtask .pv>*{max-width:100%;max-height:100%}.dtask .pv>i{display:block;flex:0 1 48%;aspect-ratio:1;height:auto;max-height:none}.dtask .pv{gap:2px}
 .dtask .pv .t{font-size:22px}.dtask .pv .ar{font-size:30px}
 .dtask.done{background:#F0FBF4;border-color:#9ADBB0}
 .dtask .ck{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center}
@@ -313,7 +315,7 @@ h1,h2,h3{text-wrap:balance}
 .mcard.up .mf,.mcard.ok .mf{transform:rotateY(180deg)}
 .mcard.up .mb,.mcard.ok .mb{transform:rotateY(0)}
 .mcard.ok .mb{background:#E6F7EC;border-color:#43A047;box-shadow:0 calc(var(--u)*.9) 0 #43A047}
-.mcard .t{font-size:calc(var(--u)*8);--fs:1}.mcard .ar{font-size:calc(var(--u)*11);--fs:1}
+.mcard .t{font-size:calc(var(--u)*8);--fs:1}.mcard .ar{font-size:calc(var(--u)*10);--fs:1;line-height:1.7}
 .dcl{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.5);justify-content:center;align-items:center;width:100%}
 .dcl i{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:50%;background:var(--accent);display:block}
 /* overlay */
@@ -667,7 +669,7 @@ const HIJ=[
  {id:'memory2',cat:'game',isNew:1,title:'Pasangan Bunyi',how:'Pasangkan huruf berharakat dengan tulisan bunyinya.',prev:()=>`<span class="ar" style="color:#E53935">بَ</span>`,memory:()=>pick(SYL.flatMap(([c,l])=>HK.map(([n,d,h,v,col])=>({a:ARX(c+h,col,1),b:TXT(l+v,'#333',1)}))),6)},
  {id:'kuisHuruf',cat:'game',isNew:1,title:'Kuis Huruf',how:'Baca nama huruf, lalu pilih huruf hijaiyah yang benar.',prev:()=>`<span class="t">Ba'?</span>`,quiz:()=>pick(H,8).map(h=>{const g=GROUPS.find(x=>x.includes(h[0]))||'';const pool=shuffle([...g].filter(x=>x!==h[0]).concat(pick(H.map(x=>x[0]).filter(x=>x!==h[0]),4))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);return{prompt:`<div class="q" style="font-size:max(20px,calc(var(--u)*5))">Mana huruf <b style="color:#0B7A5C">${h[1]}</b>?</div>`,cols:2,opts:shuffle([{html:ARX(h[0],'#333',1),ok:1},...pool.map(x=>({html:ARX(x,'#333',1)}))])}})},
  {id:'kuisNama',cat:'game',isNew:1,title:'Kuis Nama Huruf',how:'Lihat huruf hijaiyah, lalu pilih namanya.',prev:()=>`<span class="ar">ت؟</span>`,quiz:()=>pick(H,8).map(h=>{const g=GROUPS.find(x=>x.includes(h[0]))||'';const sim=[...g].filter(x=>x!==h[0]).map(x=>H[HI[x]][1]);const pool=[...new Set(sim.concat(pick(H.map(x=>x[1]).filter(x=>x!==h[1]),4)))].slice(0,3);return{prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:calc(var(--u)*26);line-height:1.3')}<div class="q">Apa nama huruf ini?</div>`,cols:2,opts:shuffle([{html:TXT(h[1],'#333',1),ok:1},...pool.map(x=>({html:TXT(x,'#333',1)}))]).map(o=>({...o,html:o.html.replace('--fs:1','--fs:.9')}))}})},
- {id:'kuisTitik',cat:'game',isNew:1,title:'Kuis Titik',how:'Lihat hurufnya, lalu pilih jumlah titiknya.',prev:()=>`<span class="ar">ث؟</span>`,quiz:()=>pick(H,8).map(h=>({prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:calc(var(--u)*26);line-height:1.3')}<div class="q">Berapa jumlah titiknya?</div>`,cols:4,opts:[0,1,2,3].map(k=>({html:TXT(k===0?'0':k,'#333',1),ok:k===h[2]?1:0}))}))},
+ {id:'kuisTitik',cat:'game',isNew:1,title:'Kuis Titik',how:'Lihat hurufnya, lalu pilih jumlah titiknya.',prev:()=>`<span class="ar">ث؟</span>`,quiz:()=>pick(H,8).map(h=>({prompt:`${ARX(h[0],'#0B7A5C',1,'display:block;font-size:calc(var(--u)*22);line-height:1.9;margin-bottom:calc(var(--u)*1.5)')}<div class="q">Berapa jumlah titiknya?</div>`,cols:4,opts:[0,1,2,3].map(k=>({html:TXT(k===0?'0':k,'#333',1),ok:k===h[2]?1:0}))}))},
  {id:'kuisHarakat',cat:'game',isNew:1,title:'Kuis Harakat',how:'Baca bunyinya, lalu pilih huruf berharakat yang sesuai.',prev:()=>`<span class="t">bi?</span>`,quiz:()=>Array.from({length:8},()=>{const [c,l]=SYL[Math.random()*6|0],k=Math.random()*3|0;return{prompt:`<div class="t" style="--fs:1;font-size:calc(var(--u)*22);color:var(--accent-d)">${l+HK[k][3]}</div><div class="q">Mana tulisan yang berbunyi ini?</div>`,cols:3,opts:shuffle(HK.map(([n,d,h,v,col],j)=>({html:ARX(c+h,col,1),ok:j===k?1:0})))}})},
  {id:'cari',cat:'game',isNew:1,title:'Cari Huruf',how:'Ketuk semua huruf yang sama dengan contoh. Awas, bentuknya mirip!',prev:()=>`<span class="ar">ب ت</span>`,hunt:()=>pick(H.filter(h=>(GROUPS.find(x=>x.includes(h[0]))||'').length>1),4).map(h=>{const g=[...(GROUPS.find(x=>x.includes(h[0]))||'')].filter(x=>x!==h[0]);const pool=g.concat(pick(H.map(x=>x[0]).filter(x=>x!==h[0]&&!g.includes(x)),3));return{prompt:`${ARX(h[0],'#0B7A5C',1,'font-size:calc(var(--u)*20);line-height:1.3;text-align:center;display:block')}<div class="q" style="text-align:center">Temukan semua huruf <b>${h[1]}</b></div>`,cells:shuffle([...Array(4).fill({html:ARX(h[0],'#333',1),ok:1}),...Array.from({length:8},(_,i)=>({html:ARX(pool[i%pool.length],'#333',1)}))])}})},
 ];
@@ -789,6 +791,8 @@ function mountHunt(root,api,def){
 function mountMemory(root,api,def){
   const pairs=def.memory();const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,html:p.a},{id:i,html:p.b}]));let open=[],matched=0,mism=0,lock=false;
   root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*18)"><div class="board"><div class="qcount" id="mc"></div><div class="mgrid">${cards.map((c,k)=>`<button class="mcard" data-k="${k}" data-id="${c.id}" aria-label="Kartu ${k+1}"><span class="mf"><b>?</b></span><span class="mb">${c.html}</span></button>`).join('')}</div></div></div>`;
+  const fit=()=>$$('.mcard .mb',root).forEach(b=>{const t=b.querySelector('.t');if(!t)return;t.style.fontSize='';let f=parseFloat(getComputedStyle(t).fontSize),n=0;const w=()=>b.clientWidth-2*parseFloat(getComputedStyle(b).paddingLeft);while(t.scrollWidth>w()+1&&n++<14){f*=.92;t.style.fontSize=f+'px'}});
+  requestAnimationFrame(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   const info=()=>$('#mc',root).textContent=`Pasangan ditemukan: ${matched} dari ${pairs.length}`;info();api.progress(0,pairs.length);
   $$('.mcard',root).forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('up')||c.classList.contains('ok'))return;c.classList.add('up');open.push(c);
     if(open.length===2){const[a,b]=open;open=[];if(a.dataset.id===b.dataset.id){a.classList.add('ok');b.classList.add('ok');a.classList.remove('up');b.classList.remove('up');matched++;sOk();if(pairs[+a.dataset.id].say)setTimeout(()=>say(pairs[+a.dataset.id].say),300);info();api.progress(matched,pairs.length);if(matched===pairs.length)setTimeout(()=>api.finish(Math.max(0,mism-3)),600)}
