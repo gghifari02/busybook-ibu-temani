@@ -784,7 +784,7 @@ function mountQuiz(root,api,def){
   root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*20)"><div class="board"><div class="qcount"></div><div class="qprompt" id="qp"></div><div class="qopts" id="qo"></div></div></div>`;
   function show(){locked=false;const q=Q[i];$('#qp',root).innerHTML=q.prompt;const o=$('#qo',root);o.style.gridTemplateColumns=`repeat(${q.cols||2},minmax(0,1fr))`;
     o.innerHTML=q.opts.map(x=>`<button class="opt" ${x.ok?'data-ok="1"':''}>${x.html}</button>`).join('');$('.qcount',root).textContent=`Soal ${i+1} dari ${Q.length}`;api.progress(i,Q.length);
-    $$('.opt',o).forEach(b=>b.onclick=()=>choose(b));if(q.say)say(q.say)}
+    $$('.opt',o).forEach(b=>b.onclick=()=>choose(b));if(q.say){const qp=$('#qp',root),bt=document.createElement('button');bt.type='button';bt.className='spk';bt.style.cssText='display:block;margin:calc(var(--u)*1.5) auto 0';bt.innerHTML='&#128266; Dengarkan';bt.onclick=()=>speak(q.say);qp.appendChild(bt);say(q.say)}}
   function choose(b){if(locked||b.disabled)return;if(b.dataset.ok){locked=true;b.classList.add('good');sOk();const so=Q[i].sayOk;if(so)setTimeout(()=>say(so),350);api.progress(i+1,Q.length);setTimeout(()=>{if(++i>=Q.length)api.finish(wrong);else show()},so?1500:800)}else{wrong++;sBad();b.classList.add('bad');b.disabled=true}}
   ctl.hint=()=>{const w=$$('.opt:not([data-ok]):not(:disabled)',root);if(w.length<2)return;const b=w[Math.random()*w.length|0];b.disabled=true;b.classList.add('bad');wrong++;toast('Satu jawaban salah dihilangkan')};
   show();
