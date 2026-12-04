@@ -1147,7 +1147,7 @@ function paywall(a){
   <label for="cd" class="sr">Kode akses</label><input class="field" id="cd" placeholder="IBU-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" style="text-align:center;letter-spacing:1px">
   <p class="pwe" id="pe" role="alert"></p>
   <button class="btn1 g" id="act" style="width:100%;justify-content:center;margin-top:10px">Aktifkan</button>
-  <p class="pwn">Sekali bayar, akses seumur hidup selama aplikasi Busy Book Ibu Temani masih tersedia. Kalau suatu saat aplikasi dihentikan, kami umumkan lebih dulu minimal 6 bulan sebelumnya.</p>
+  <p class="pwn">Cukup bayar sekali, akses seumur hidup selama Busy Book masih tersedia, tanpa langganan bulanan 💛 Kami akan terus menjaganya untuk si kecil. Kalau suatu hari harus berhenti, kamu kami kabari dulu minimal 6 bulan sebelumnya.</p>
   <p class="pwn">Kode akses langsung kami kirim setelah pembayaran berhasil. Ada kendala? Jangan ragu hubungi ${GATE.wa?`<a href="${GATE.wa}" target="_blank" rel="noopener">kami lewat WhatsApp</a>`:'kami'}, ya 😊</p></div>`;
   $('#pb').onclick=()=>location.hash='belajar';
   const go=async()=>{const code=$('#cd').value.trim().toUpperCase();const e=$('#pe');e.textContent='';if(!code){e.textContent='Ketik kodenya dulu ya.';return}
