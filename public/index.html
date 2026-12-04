@@ -8,9 +8,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#173933">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ibu Temani">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body,button,a,.piece,.opt,.mcard,.hcell{touch-action:manipulation}
 
 /* Plan: warm paper, chunky rounded cards, one colour per category, mascot "Bintang".
@@ -211,7 +217,7 @@ h1,h2,h3{text-wrap:balance}
 .slot.hot{background:#FFF3B8;border-color:var(--accent-d);transform:scale(1.06)}
 .slot.full{border-color:transparent;background:#F3FBF5}
 .slot.full:not(.bin)>*:not(.piece){visibility:hidden}
-.piece .ar,.slot>.ar{transform:translateY(-6%);font-size:calc(var(--cell)*var(--fs,.62)*.84)}
+.piece>.ar,.slot>.ar{transform:translateY(-6%);font-size:calc(var(--cell)*var(--fs,.62)*.84)}
 .slot.bin{flex-wrap:wrap;align-content:flex-start;justify-content:flex-start;gap:calc(var(--u)*1);padding:calc(var(--u)*1)}
 .slot.hs{animation:blink .7s ease-in-out 3;border-color:var(--coral)}
 .piece.hp{animation:blinkp .7s ease-in-out 3}
