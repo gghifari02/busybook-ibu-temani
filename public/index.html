@@ -733,8 +733,11 @@ function mountMatch(root,def,api){
   root.innerHTML=`<div class="stage" style="--cell0:calc(var(--u)*${b.cell});--cell:var(--cell0)"><div class="board">${b.board}</div><div class="tray"><div class="tlabel">Kartu</div><div class="pieces"></div></div></div>`;
   const pcs=$('.pieces',root),slots=$$('.slot',root),els=[];
   b.pieces.forEach(p=>{const e=el(`<div class="piece" tabindex="0" data-key="${p.key}" ${p.opt?'data-opt="1"':''} data-say="${p.say||''}" style="--w:${p.w};--h:${p.h};${p.round?'border-radius:50%;':''}">${p.html}</div>`);pcs.appendChild(e);els.push(e);bind(e)});
-  const need=els.filter(e=>!e.dataset.opt).length;
-  const prog=()=>api.progress(els.filter(e=>!e.dataset.opt&&e.classList.contains('placed')).length,need);
+  const fslots=slots.filter(s=>s.dataset.key==='free');
+  const freeDone=()=>fslots.filter(s=>s.querySelector('.piece.placed')).length;
+  const need=els.filter(e=>!e.dataset.opt).length+fslots.length;
+  const allDone=()=>els.filter(e=>!e.dataset.opt).every(e=>e.classList.contains('placed'))&&freeDone()===fslots.length;
+  const prog=()=>api.progress(els.filter(e=>!e.dataset.opt&&e.classList.contains('placed')).length+freeDone(),need);
   const room=s=>s.querySelectorAll('.piece').length<+s.dataset.cap;
   function commit(p,s,pre){const cap=+s.dataset.cap,n=s.querySelectorAll('.piece').length;s.appendChild(p);p.classList.remove('drag','sel');p.style.transform='';p.style.transition='';p.classList.add('placed');if(pre)p.classList.add('pre');p.removeAttribute('tabindex');if(n+1>=cap)s.classList.add('full')}
   if(DB.set.level==='mudah'){const c=els.filter(e=>!e.dataset.opt&&e.dataset.key),n=Math.max(0,Math.min(Math.floor(c.length*.4),c.length-2));shuffle(c).slice(0,n).forEach(p=>{const s=slots.find(s=>s.dataset.key===p.dataset.key&&room(s));if(s)commit(p,s,true)})}
@@ -744,7 +747,7 @@ function mountMatch(root,def,api){
     if(p.dataset.opt&&p.dataset.key&&s.dataset.key===p.dataset.key&&!room(s)){const old=s.querySelector('.piece.placed');if(old&&old!==p){old.classList.remove('placed','pre','sel');old.setAttribute('tabindex','0');pcs.appendChild(old);s.classList.remove('full')}}
     const good=p.dataset.key&&s.dataset.key===p.dataset.key&&room(s);p.classList.remove('sel');
     if(good){commit(p,s);sOk();if(p.dataset.say)say(p.dataset.say);{const wr=s.closest('[data-word]');if(wr&&[...wr.querySelectorAll('.slot')].every(x=>x.querySelector('.piece.placed')))setTimeout(()=>say(wr.dataset.word),700)}sel=null;prog();
-      if(els.filter(e=>!e.dataset.opt).every(e=>e.classList.contains('placed')))setTimeout(()=>api.finish(mistakes),500)}
+      if(allDone())setTimeout(()=>api.finish(mistakes),500)}
     else{mistakes++;sBad();home(p);p.classList.add('shake');setTimeout(()=>p.classList.remove('shake'),400)}
   }
   function home(p){p.style.transition='transform .22s';p.style.transform='';setTimeout(()=>{p.style.transition='';p.classList.remove('drag')},230)}
@@ -761,7 +764,7 @@ function mountMatch(root,def,api){
     p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel=p;p.classList.add('sel')}});
   }
   slots.forEach(s=>s.addEventListener('click',()=>{if(sel&&!sel.classList.contains('placed'))place(sel,s)}));
-  ctl.hint=()=>{const p=els.find(e=>!e.dataset.opt&&e.dataset.key&&!e.classList.contains('placed'));if(!p)return;const s=slots.find(s=>s.dataset.key===p.dataset.key&&room(s));if(!s)return;mistakes++;p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.add('hp');s.classList.add('hs');setTimeout(()=>{p.classList.remove('hp');s.classList.remove('hs')},2200);toast('Lihat kartu dan kotak yang berkedip')};
+  ctl.hint=()=>{let p=els.find(e=>!e.dataset.opt&&e.dataset.key&&!e.classList.contains('placed'));if(!p&&freeDone()<fslots.length){p=els.find(e=>e.dataset.opt&&e.dataset.key==='free'&&!e.classList.contains('placed'));if(p){const fs=fslots.find(s=>!s.querySelector('.piece.placed'));if(fs){p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.add('hp');fs.classList.add('hs');setTimeout(()=>{p.classList.remove('hp');fs.classList.remove('hs')},2200);toast('Pilih satu gambar untuk perasaanmu hari ini');return}}}if(!p)return;const s=slots.find(s=>s.dataset.key===p.dataset.key&&room(s));if(!s)return;mistakes++;p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.add('hp');s.classList.add('hs');setTimeout(()=>{p.classList.remove('hp');s.classList.remove('hs')},2200);toast('Lihat kartu dan kotak yang berkedip')};
 }
 
 function mountQuiz(root,api,def){
