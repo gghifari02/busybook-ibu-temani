@@ -1142,7 +1142,7 @@ function paywall(a){
   tab='home';document.body.classList.add('inact');document.body.dataset.book='idn';
   const n=ALL.length;
   $('#app').innerHTML=`<div class="pw"><button class="ibtn" id="pb" aria-label="Kembali">${ui('back')}</button>${mascot('cheer')}<h1>Buka semua ${n} kegiatan</h1>${a?`<p class="pwa">“${a.title}” termasuk kegiatan berbayar.</p>`:''}
-  <ul class="pwl"><li>${n} kegiatan belajar: Busy Book Indonesia, Hijaiyah, dan Belajar Membaca</li><li>Tantangan harian, stiker, dan lencana</li><li>Sekali bayar, akses selamanya di HP, tablet, dan laptop</li><li>Tanpa iklan, aman untuk anak</li></ul>
+  <ul class="pwl"><li>${n} kegiatan belajar: Busy Book Indonesia, Hijaiyah, dan Belajar Membaca</li><li>Tantangan harian, stiker, dan lencana</li><li>Sekali bayar, bisa dipakai di HP, tablet, dan laptop</li><li>Tanpa iklan, aman untuk anak</li></ul>
   ${GATE.buy?`<a class="btn1 o pwb" id="buy" href="${GATE.buy}" target="_blank" rel="noopener">Beli akses${GATE.price?` · ${GATE.price}`:''}</a><div class="pwsep"><span>sudah punya kode?</span></div>`:'<div style="height:4px"></div>'}
   <label for="cd" class="sr">Kode akses</label><input class="field" id="cd" placeholder="IBU-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" style="text-align:center;letter-spacing:1px">
   <p class="pwe" id="pe" role="alert"></p>
