@@ -588,7 +588,7 @@ function countAct(id,title,a,b,ic,isz,how){return{id,cat:'angka',title,how,prev:
 function hurufAct(id,title,L){return{id,cat:'huruf',title,how:'Tarik huruf kecil ke pasangan huruf besarnya.',prev:()=>`<span class="t">${L[0]}${L[0].toLowerCase()}</span>`,build(){
   return{cell:15,board:GRID(5,L.map((c,i)=>`<div class="cell">${TXT(c,PAL[i%7],.75)}${S('l'+c)}</div>`),'calc(var(--u)*2.4) calc(var(--u)*2)'),pieces:shuffle(L.map((c,i)=>P('l'+c,TXT(c.toLowerCase(),PAL[i%7],.75),1,1,{say:c})))}}}}
 function susunAct(id,title,words){return{id,cat:'huruf',title,how:'Lihat gambarnya, lalu susun huruf-huruf menjadi nama gambar itu.',prev:()=>icon(words[0][1])+`<span class="t">${words[0][0].slice(0,2)}</span>`,build(){
-  const rows=words.map(([w,ic])=>`<div class="crow" style="gap:calc(var(--u)*2.4)"><div style="width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${[...w].map(ch=>S('s'+ch,1,1.1)).join('')}</div></div>`).join('');
+  const rows=words.map(([w,ic])=>`<div class="crow" style="gap:calc(var(--u)*2.4)"><div role="button" aria-label="Dengarkan ${w}" style="width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none;cursor:pointer" onclick="speak('${w}')">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${[...w].map(ch=>S('s'+ch,1,1.1)).join('')}</div></div>`).join('');
   const L=words.flatMap(([w])=>[...w]);
   return{cell:11,board:`<div class="pwrap">${rows}</div>`,pieces:shuffle(L.map(ch=>P('s'+ch,TXT(ch,PAL[ch.charCodeAt(0)%7],.8),1,1.1,{say:ch})))}}}}
 
@@ -700,7 +700,7 @@ const bigT=(t,fs=16)=>`<div class="t" style="--fs:1;font-size:calc(var(--u)*${fs
 const icoBox=(n,s=20)=>`<div style="width:calc(var(--u)*${s});height:calc(var(--u)*${s});margin:0 auto">${icon(n)}</div>`;
 const CONS=[...'bdghjklmnprstw'],VOK=[...'aiueo'];
 function gabungAct(id,title,words){return{id,cat:'huruf',title,how:'Lihat gambarnya, lalu tarik dua suku kata menjadi nama gambar itu.',prev:()=>icon(words[0][2])+`<span class="t sm">${words[0][0]}-${words[0][1]}</span>`,build(){
-  const rows=words.map(([a,b,ic])=>`<div class="crow" data-word="${a+b}" style="gap:calc(var(--u)*2.4)"><div style="width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${S('y'+a,2,1.1)}${S('y'+b,2,1.1)}</div></div>`).join('');
+  const rows=words.map(([a,b,ic])=>`<div class="crow" data-word="${a+b}" style="gap:calc(var(--u)*2.4)"><div role="button" aria-label="Dengarkan ${a+b}" style="width:calc(var(--u)*15);height:calc(var(--u)*15);flex:none;cursor:pointer" onclick="speak('${a+b}')">${icon(ic)}</div><div class="row" style="justify-content:flex-start">${S('y'+a,2,1.1)}${S('y'+b,2,1.1)}</div></div>`).join('');
   const L=words.flatMap(([a,b])=>[a,b]);
   return{cell:11,board:`<div class="pwrap">${rows}</div>`,pieces:shuffle(L.map(s=>P('y'+s,TXT(s,PAL[s.charCodeAt(0)%7],.7),2,1.1,{say:s})))}}}}
 const KAL1=[['Ibu memasak nasi.','Siapa yang memasak nasi?','Ibu',['Ayah','Adik']],['Adik minum susu.','Adik minum apa?','susu',['air','teh']],['Ani bermain bola.','Ani bermain apa?','bola',['boneka','layangan']],['Budi makan apel.','Budi makan apa?','apel',['roti','nasi']],['Kakak memakai topi.','Siapa yang memakai topi?','Kakak',['Ibu','Adik']],['Ayah membaca buku.','Ayah membaca apa?','buku',['koran','surat']]];
