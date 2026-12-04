@@ -690,7 +690,7 @@ function cocokAct(id,title,lo,hi){return{id,cat:'huruf',title,how:'Tarik kartu h
   return{cell:15,board:GRID(5,L.map(h=>CELL(S('h'+h[0],1,1,ARX(h[0],'#D3D9DF',.62)),h[1])),'calc(var(--u)*2.4) calc(var(--u)*2)'),pieces:shuffle(L.map((h,i)=>P('h'+h[0],ARX(h[0],hcol(lo+i),.62),1,1,{say:hn(h)})))}}}}
 function bunyiAct(id,title,L){return{id,cat:'huruf',title,how:'Baca bunyinya, lalu tarik kartu huruf berharakat yang sesuai.',prev:()=>L.slice(0,2).map(l=>`<span class="ar" style="color:#E53935">${l[0]+FA}</span>`).join(''),build(){
   const cells=[],pcs=[];
-  L.forEach(([ch,lat])=>HK.forEach(([n,d,h,v,c])=>{cells.push(`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*1.4);width:100%"><div class="t" style="--fs:.62;color:#777">${lat+v}</div>${S('b'+ch+v,2.3,1.1)}</div>`);pcs.push(P('b'+ch+v,ARX(ch+h,c,.72),2.2,1.1,{say:lat+v}))}));
+  L.forEach(([ch,lat])=>HK.forEach(([n,d,h,v,c])=>{cells.push(`<div class="cell" style="background:#fff;border-radius:calc(var(--u)*2.5);padding:calc(var(--u)*1.4);width:100%"><div class="t" style="--fs:.62;color:#777">${sv(lat,v)}</div>${S('b'+ch+v,2.3,1.1)}</div>`);pcs.push(P('b'+ch+v,ARX(ch+h,c,.72),2.2,1.1,{say:sv(lat,v)}))}));
   return{cell:11,board:GRID(3,cells,'calc(var(--u)*2)'),pieces:shuffle(pcs)}}}}
 /* ===== Buku 3: Belajar Membaca ===== */
 window.sayIt=t=>{try{unlockAudio()}catch(e){}speak(t)};
