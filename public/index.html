@@ -270,7 +270,7 @@ h1,h2,h3{text-wrap:balance}
 .pal i{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;display:block}
 .pal button[aria-pressed="true"]{border-color:var(--accent-d);background:#FFF8D6}
 .paint{width:calc(var(--cell)*1.9);height:calc(var(--cell)*1.5);background:#fff;border-radius:calc(var(--u)*2);display:flex;align-items:center;justify-content:center;border:calc(var(--u)*.4) solid #DDD6C6;touch-action:manipulation}
-.paint .ar{--fs:1.05;color:#fff;-webkit-text-stroke:calc(var(--u)*.5) #37474F;paint-order:stroke fill}
+.paint .ar{--fs:.8;line-height:2;display:block;color:#fff;-webkit-text-stroke:calc(var(--u)*.5) #37474F;paint-order:stroke fill}
 .paint.ok{border-color:var(--accent)}
 .paint.shake{animation:shake .38s}
 .tw{position:relative;width:min(100%,520px);margin:0 auto;background:#fff;border-radius:calc(var(--u)*3);overflow:hidden;border:calc(var(--u)*.5) solid #DDD6C6}
@@ -887,7 +887,7 @@ function mountKenal(root,api){
 function mountWarnai(root,api){
   const L=["ب","ت","ث","ج","ح","خ","ذ","ش","ق","ن","ي","ا"],C=[['Tanpa titik','#FDD835'],['1 titik','#E53935'],['2 titik','#1E88E5'],['3 titik','#43A047']];
   let pk=-1,left=L.length;mistakes=0;
-  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*14)"><div class="board"><div class="pal">${C.map((c,i)=>`<button data-c="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>${GRID(3,L.map(ch=>`<button class="paint" data-ch="${ch}">${ARX(ch,'#fff',1.05)}</button>`),'calc(var(--u)*2)')}</div></div>`;
+  root.innerHTML=`<div class="stage" style="--cell:calc(var(--u)*14)"><div class="board"><div class="pal">${C.map((c,i)=>`<button data-c="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>${GRID(3,L.map(ch=>`<button class="paint" data-ch="${ch}">${ARX(ch,"#fff",.8)}</button>`),'calc(var(--u)*2)')}</div></div>`;
   $$('.pal button',root).forEach(b=>b.onclick=()=>{pk=+b.dataset.c;$$('.pal button',root).forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $$('.paint',root).forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;if(pk<0){toast('Pilih warna dulu');return}
     if(H[HI[b.dataset.ch]][2]===pk){b.classList.add('ok');$('.ar',b).style.color=C[pk][1];sOk();say(hn(H[HI[b.dataset.ch]]));left--;api.progress(L.length-left,L.length);if(left===0)setTimeout(()=>api.finish(mistakes),500)}else{mistakes++;sBad();b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400)}});
