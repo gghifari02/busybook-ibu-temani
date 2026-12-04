@@ -665,7 +665,7 @@ const HIJ=[
  {id:'warnai',cat:'logika',title:'Warnai Huruf',how:'Pilih warna, lalu ketuk huruf sesuai jumlah titiknya.',prev:()=>`<span class="ar" style="color:#fff;-webkit-text-stroke:2px #37474F">ب</span>`,custom:mountWarnai},
  {id:'harakat',cat:'mengenal',title:'Tiga Harakat',how:'Harakat adalah tanda baca pendek: a, i, u. Pelajari dulu, lalu main Cocokkan Bunyi.',prev:()=>`<span class="ar" style="color:#E53935">بَ</span><span class="ar" style="color:#1E88E5">بِ</span>`,custom:mountHarakat},
  bunyiAct('bunyi1','Bunyi: Ba Ta Tsa',[['ب','b'],['ت','t'],['ث','ts']]),
- bunyiAct('bunyi2','Bunyi: Ja Ha Kha',[['ج','j'],['ح','h'],['خ','kh']]),
+ bunyiAct('bunyi2','Bunyi: Ja Ha Kho',[['ج','j'],['ح','h'],['خ','kh']]),
  {id:'bentuk',cat:'huruf',title:'Bentuk Huruf',how:'Huruf berubah bentuk di awal, tengah, dan akhir. Tarik kartu ke tempatnya.',prev:()=>`<span class="ar">بـ ـبـ</span>`,build(){
   const L=['ب','ح','ع','م'],pos=[['awal',c=>c+TW],['tengah',c=>TW+c+TW],['akhir',c=>TW+c]];
   const hdr=`<div class="lbl" style="font-size:calc(var(--u)*2.8);color:#fff;background:var(--accent);border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*1) 0;width:100%">`;
