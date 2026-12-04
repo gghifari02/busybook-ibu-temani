@@ -1147,7 +1147,7 @@ function paywall(a){
   <label for="cd" class="sr">Kode akses</label><input class="field" id="cd" placeholder="IBU-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="16" style="text-align:center;letter-spacing:1px">
   <p class="pwe" id="pe" role="alert"></p>
   <button class="btn1 g" id="act" style="width:100%;justify-content:center;margin-top:10px">Aktifkan</button>
-  <p class="pwn">Bayar sekali, tanpa langganan 💛 Akses seumur hidup selama aplikasi ini ada. Ada perubahan besar? Kami kabari 3 bulan sebelumnya.</p>
+  <p class="pwn"><b>Sekali bayar, belajar berkali-kali!</b> 💛 Tanpa langganan bulanan, bisa dipakai terus selama layanan tersedia. Ada perubahan besar? Kami kabari 3 bulan sebelumnya.</p>
   <p class="pwn">Kode akses langsung kami kirim setelah pembayaran berhasil. Ada kendala? Jangan ragu hubungi ${GATE.wa?`<a href="${GATE.wa}" target="_blank" rel="noopener">kami lewat WhatsApp</a>`:'kami'}, ya 😊</p></div>`;
   $('#pb').onclick=()=>location.hash='belajar';
   const go=async()=>{const code=$('#cd').value.trim().toUpperCase();const e=$('#pe');e.textContent='';if(!code){e.textContent='Ketik kodenya dulu ya.';return}
