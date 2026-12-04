@@ -816,7 +816,7 @@ function mountMemory(root,api,def){
 function tracer(wrap,o){
   const dpr=Math.min(2,devicePixelRatio||1);
   wrap.innerHTML='<canvas class="cb"></canvas><canvas class="cd"></canvas>';
-  const [cb,cd]=wrap.querySelectorAll('canvas');let W,Hh,pts,cov,n,done=false,lastP=null,drawing=false,grp=[];
+  const [cb,cd]=wrap.querySelectorAll('canvas');let W,Hh,pts,cov,n,done=false,lastP=null,drawing=false,started=false,grp=[];
   function clusters(P){const id=new Array(P.length).fill(-1);let c=0;const d=P.length>1?Math.max(8,W/22):8;for(let i=0;i<P.length;i++){if(id[i]>=0)continue;id[i]=c;const q=[i];while(q.length){const a=P[q.pop()];for(let j=0;j<P.length;j++)if(id[j]<0&&Math.hypot(P[j].x-a.x,P[j].y-a.y)<=d){id[j]=c;q.push(j)}}c++}const tot=new Array(c).fill(0);id.forEach(g=>tot[g]++);return{id,tot,c}}
   function layout(){W=wrap.clientWidth;Hh=Math.round(W*o.aspect);wrap.style.height=Hh+'px';[cb,cd].forEach(c=>{c.width=W*dpr;c.height=Hh*dpr;c.style.width=W+'px';c.style.height=Hh+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
     o.base(cb.getContext('2d'),W,Hh);pts=o.targets(W,Hh);cov=new Uint8Array(pts.length);n=0;done=false;grp=clusters(pts);o.progress&&o.progress(0)}
@@ -824,11 +824,11 @@ function tracer(wrap,o){
   const pos=e=>{const r=cd.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
   function mark(p){for(let i=0;i<pts.length;i++){if(!cov[i]&&Math.hypot(pts[i].x-p.x,pts[i].y-p.y)<o.rad(W)){cov[i]=1;n++}}}
   function seg(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),st=Math.max(1,Math.ceil(d/(o.rad(W)*.6)));for(let k=1;k<=st;k++)mark({x:a.x+(b.x-a.x)*k/st,y:a.y+(b.y-a.y)*k/st})}
-  cd.addEventListener('pointerdown',e=>{e.preventDefault();cd.setPointerCapture(e.pointerId);drawing=true;lastP=pos(e);ctx.strokeStyle=o.color;ctx.lineWidth=o.brush(W);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(lastP.x,lastP.y);ctx.lineTo(lastP.x+.01,lastP.y);ctx.stroke();mark(lastP);chk()});
-  cd.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(lastP.x,lastP.y);ctx.lineTo(p.x,p.y);ctx.stroke();seg(lastP,p);lastP=p;chk()});
+  cd.addEventListener('pointerdown',e=>{e.preventDefault();const p0=pos(e);if(o.start&&!started&&!done){if(Math.hypot(p0.x-pts[0].x,p0.y-pts[0].y)>o.start(W)){o.off&&o.off('start');return}started=true}cd.setPointerCapture(e.pointerId);drawing=true;lastP=p0;ctx.strokeStyle=o.color;ctx.lineWidth=o.brush(W);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(lastP.x,lastP.y);ctx.lineTo(lastP.x+.01,lastP.y);ctx.stroke();mark(lastP);chk()});
+  cd.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);if(o.stay&&!done){let m=1e9;for(let k=0;k<pts.length;k++){const d=Math.hypot(pts[k].x-p.x,pts[k].y-p.y);if(d<m)m=d}if(m>o.stay(W)){drawing=false;ctx.clearRect(0,0,W,Hh);cov.fill(0);n=0;started=false;o.progress&&o.progress(0);o.off&&o.off('stay');return}}ctx.beginPath();ctx.moveTo(lastP.x,lastP.y);ctx.lineTo(p.x,p.y);ctx.stroke();seg(lastP,p);lastP=p;chk()});
   const up=()=>{drawing=false};cd.addEventListener('pointerup',up);cd.addEventListener('pointercancel',up);
   function chk(){const f=pts.length?n/pts.length:0;let ok=true;if(grp.c>1){const hit=new Array(grp.c).fill(0);cov.forEach((v,k)=>{if(v)hit[grp.id[k]]++});for(let g=0;g<grp.c;g++)if(grp.tot[g]>=3&&hit[g]/grp.tot[g]<.6)ok=false}o.progress&&o.progress(Math.min(ok?1:.96,f/o.need));if(!done&&ok&&f>=o.need){done=true;o.done()}}
-  return{reset(){ctx.clearRect(0,0,W,Hh);layout()}};
+  return{reset(){ctx.clearRect(0,0,W,Hh);started=false;layout()}};
 }
 const meter=()=>`<div class="pbar" style="margin:calc(var(--u)*2.5) 0 0"><i id="tm"></i></div>`;
 const setM=(root,f)=>{const i=$('#tm',root);if(i)i.style.width=Math.round(f*100)+'%'};
@@ -842,7 +842,7 @@ function mountGaris(root,api){
   const dots=()=>$('#pl',root).innerHTML=LINES.map((_,k)=>`<i class="${got.has(k)?'d':''} ${k===i?'c':''}"></i>`).join('');
   function load(){
     const [name,d,s,e]=LINES[i];$('#cn',root).textContent=name;dots();api.progress(got.size,LINES.length);
-    tracer($('#tw',root),{aspect:.625,color:'#FF6B6B',brush:W=>W*.022,rad:W=>W*.05,need:.92,
+    tracer($('#tw',root),{aspect:.625,color:'#FF6B6B',brush:W=>W*.022,rad:W=>W*.05,need:.92,start:W=>W*.09,stay:W=>W*.085,off:w=>toast(w==='start'?'Mulai dari lingkaran hijau (M) ya':'Ikuti titik-titiknya ya, ayo coba lagi'),
       base(ctx,W){const k=W/160;ctx.save();ctx.scale(k,k);ctx.setLineDash([.1,7]);ctx.lineCap='round';ctx.lineWidth=3.2;ctx.strokeStyle='#90A4AE';ctx.stroke(new Path2D(d));ctx.setLineDash([]);ctx.fillStyle='#43A047';ctx.beginPath();ctx.arc(s[0],s[1],6,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 8px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('M',s[0],s[1]+3);if(e){ctx.fillStyle='#E53935';ctx.beginPath();ctx.arc(e[0],e[1],5,0,7);ctx.fill()}ctx.restore()},
       targets(W){const sv=document.createElementNS('http://www.w3.org/2000/svg','path');sv.setAttribute('d',d);const L=sv.getTotalLength(),k=W/160,a=[];for(let t=0;t<=L;t+=3){const p=sv.getPointAtLength(t);a.push({x:p.x*k,y:p.y*k})}return a},
       progress:f=>setM(root,f),
@@ -908,7 +908,7 @@ function mountTebal(root,api){
   function dots(){$('#pl',root).innerHTML=H.map((_,k)=>`<i class="${set.has(k)?'d':''} ${k===i?'c':''}"></i>`).join('');$('#ct',root).textContent=`${set.size} dari 28 huruf selesai`;$('#cn',root).textContent=`${i+1}. ${H[i][1]}`;api.progress(set.size,28)}
   const F='700 FSpx "Scheherazade New","Noto Naskh Arabic",serif';
   function load(){dots();
-    tr=tracer($('#tw',root),{aspect:1,color:hcol(i),brush:W=>W*.075,rad:W=>W*.038,need:.85,
+    tr=tracer($('#tw',root),{aspect:1,color:hcol(i),brush:W=>W*.075,rad:W=>W*.038,need:.85,stay:W=>W*.12,off:()=>toast('Tebalkan di atas huruf abu-abu ya'),
       base(ctx,W,Hh){ctx.font=F.replace('FS',W*.62);ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillStyle='#E1E6EB';ctx.fillText(ch(),W/2,Hh*.5)},
       targets(W){const c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');x.font=F.replace('FS',W*.62);x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillText(ch(),W/2,W*.5);const d=x.getImageData(0,0,W,W).data,a=[],st=Math.max(5,Math.round(W/70));for(let y=0;y<W;y+=st)for(let xx=0;xx<W;xx+=st)if(d[(y*W+xx)*4+3]>128)a.push({x:xx,y:y});return a},
       progress:f=>setM(root,f),
